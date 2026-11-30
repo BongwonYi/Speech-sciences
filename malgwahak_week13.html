@@ -317,18 +317,18 @@ h2.sec.bsec{border-top-color:var(--lab)}h2.sec.bsec .num{color:var(--lab)}
   <div class="lb">발상</div>
   <p>식별 결과만 가지고 판별 성적을 미리 계산해 두고, 실제 판별 성적과 비교한다. 둘이 맞아떨어지면 청자는 소리의 라벨만 듣고 판단하고 있다는 뜻이고, 그것이 곧 범주적 지각이다.</p>
 </div>
-<p>계산은 간단하다. 자극 <em>i</em>와 <em>j</em>를 각각 “파”로 들을 확률을 p<sub>i</sub>, p<sub>j</sub>라 하자. 청자가 두 소리에 붙인 라벨이 다르면 “다르다”고 답하고, 라벨이 같으면 반반으로 찍는다고 가정하면 판별 정답률은 아래와 같다.</p>
+<p>계산은 간단하다. 자극 <em>i</em>와 <em>j</em>를 각각 “파”로 들을 확률을 p<sub>i</sub>, p<sub>j</sub>라 하자. 청자가 두 소리에 붙인 라벨이 다르면 “다르다”고 답하고, 라벨이 같으면 반반으로 찍는다고 가정하면, 실제로 다른 두 자극을 들려준 쌍('다름' 쌍)에 “다르다”고 답할 확률은 아래와 같다. 이 값은 판별 실험 전체의 정답률이 아니라 '다름' 쌍의 <strong>적중률</strong>(<em>hit rate</em>)이다. 같은 자극을 두 번 들려준 쌍('같음' 쌍)에서 얼마나 맞혔는지는 이 식에 들어 있지 않으므로, 정답률을 말하려면 그쪽도 따로 봐야 한다(아래 ‘가장자리 0.71을 읽는 법’).</p>
 <div class="formula"><span class="lbl">예측 판별</span>　P = [p<sub>i</sub>(1−p<sub>j</sub>) + p<sub>j</sub>(1−p<sub>i</sub>)] + 0.5 · [p<sub>i</sub>p<sub>j</sub> + (1−p<sub>i</sub>)(1−p<sub>j</sub>)]
 <br>　　　　　　　　앞쪽 = 라벨이 갈린 경우　　뒤쪽 = 라벨이 같아 찍는 경우</div>
 <div class="codewrap"><div class="cap"><span class="tag">Python</span> 예측 판별</div>
 <pre><code>def predicted_discrimination(p_i, p_j):
-    """식별 확률 두 개로부터 판별 정답률을 예측한다."""
+    """식별 확률 두 개로부터 '다름' 쌍의 적중률('다르다' 응답 확률)을 예측한다."""
     different = p_i * (1 - p_j) + p_j * (1 - p_i)   # 라벨이 갈린다 -> 맞힌다
     same      = p_i * p_j + (1 - p_i) * (1 - p_j)   # 라벨이 같다 -> 찍는다
     return different + 0.5 * same</code></pre>
 <button class="copy">복사</button></div>
-<p>경계를 35 ms로 고정하고 곡선의 가파름(s)만 바꿔 가며, 이웃한 두 자극(한 칸 떨어진 쌍)의 예측 판별을 계산해 보았다.</p>
-<div class="tw"><table><thead><tr><th>청자 유형 (한 칸 쌍)</th><th class="num">봉우리</th><th class="num">가장자리</th><th class="num">봉우리 − 가장자리</th></tr></thead><tbody>
+<p>경계를 35 ms로 고정하고 곡선의 가파름(s)만 바꿔 가며, 이웃한 두 자극(한 칸 떨어진 쌍)의 예측 판별, 곧 예측 적중률을 계산해 보았다.</p>
+<div class="tw"><table><thead><tr><th>청자 유형 (한 칸 쌍, 예측 적중률)</th><th class="num">봉우리</th><th class="num">가장자리</th><th class="num">봉우리 − 가장자리</th></tr></thead><tbody>
 <tr><td>강한 범주형 (s = 3)</td><td class="num">0.75</td><td class="num ok">0.50</td><td class="num ok">0.25</td></tr>
 <tr><td>약한 범주형 (s = 12)</td><td class="num">0.75</td><td class="num">0.56</td><td class="num">0.19</td></tr>
 <tr><td class="hl">거의 연속형 (s = 40)</td><td class="num">0.75</td><td class="num hl">0.71</td><td class="num hl">0.04</td></tr>
@@ -337,13 +337,26 @@ h2.sec.bsec{border-top-color:var(--lab)}h2.sec.bsec .num{color:var(--lab)}
 <div class="key">
   <div class="lb">세 청자의 봉우리가 모두 0.75인 이유</div>
   <p>이 계산에서는 경계 35 ms가 마침 ④번 자극과 정확히 겹친다. ④번의 p가 0.5이면 공식의 앞쪽과 뒤쪽이 모두 0.5가 되어, 짝이 되는 자극이 무엇이든 P = 0.5 + 0.5 × 0.5 = 0.75가 된다. 그래서 세 청자의 봉우리가 똑같이 0.75로 나온 것이다.
-     0.75가 공식의 최댓값은 아니다. 두 자극의 p가 0과 1로 완전히 갈리면 P는 1.0까지 올라가고, 실습 A3에서 보듯 쌍의 간격을 두 칸으로 넓히면 강한 범주형 청자의 봉우리는 0.97이 된다. 그림 2의 판별 곡선이 0.98까지 솟는 것도 같은 이유다.</p>
+     0.75가 공식의 최댓값은 아니다. 두 자극의 p가 0과 1로 완전히 갈리면 P는 1.0까지 올라가고, 실습 A3에서 보듯 쌍의 간격을 두 칸으로 넓히면 강한 범주형 청자의 봉우리는 0.97이 된다. 그림 2의 판별 곡선이 0.98까지 솟는 것도 같은 이유다. 그림 2의 세로축에 적힌 '판별 정확도'도 이 식으로 계산한 예측 적중률이다.</p>
   <p style="margin-top:8px">그래서 봉우리 높이는 쌍의 간격과 경계의 위치에 따라 달라지는 값이고, 범주성을 판단할 때는 경계에서 먼 쌍, 곧 가장자리가 얼마나 0.5에 가까운지를 함께 봐야 한다. 지표를 봉우리 − 가장자리로 잡는 이유다.
      위 표에서 강한 범주형은 0.25, 거의 연속형은 0.04다. 경계에서 잘 구별한다는 것보다 경계 밖에서 잘 구별하지 못한다는 것이 범주적 지각을 더 잘 드러낸다.</p>
 </div>
+<h4>가장자리 0.71을 읽는 법 — 적중률과 오경보<span style="font-weight:400;color:var(--muted);font-size:0.85em"> · hit rate, false alarm, response bias</span></h4>
+<p>거의 연속형 청자(s = 40)의 가장자리 적중률 0.71을 보고 같은 범주 안의 차이도 들린다고 읽기 쉽지만, 그렇게 읽으면 안 된다. 이 청자는 식별 곡선이 완만해서 5 ms 자극도 '파'라고 답할 확률이 0.32나 된다. 그래서 똑같은 소리를 두 번 들려줘도 두 라벨이 우연히 갈리는 일이 잦고, 모형의 청자는 그때마다 “다르다”고 답한다. 같음 쌍에 “다르다”고 답하는 비율을 <strong>오경보율</strong>(<em>false-alarm rate</em>)이라고 하는데, 같은 식에 p<sub>i</sub> = p<sub>j</sub>를 넣어 계산하면 이 청자의 가장자리 오경보율도 0.71이다.</p>
+<p>적중률과 오경보율이 같다는 것은 다름 쌍이든 같음 쌍이든 “다르다”가 같은 비율로 나온다는 뜻이고, 이는 두 소리를 전혀 구별하지 못하는 청자의 모습이다. 높은 적중률은 지각이 아니라 자극과 상관없이 “다르다” 쪽으로 기운 응답, 곧 <strong>반응 편향</strong>(<em>response bias</em>)에서 나온 것이다. 이 몫을 덜어 내는 가장 간단한 방법은 다름 쌍과 같음 쌍을 같은 수로 냈다고 보고 정답률을 다시 구하는 것이다. 이를 이 강의에서는 균형 정답률이라고 부른다.</p>
+<div class="formula"><span class="lbl">균형 정답률</span>　p(c) = [ 적중률 + (1 − 오경보율) ] / 2　　　0.5 = 우연 수준</div>
+<div class="tw"><table><thead><tr><th>청자 유형 (한 칸 쌍)</th><th class="num">가장자리 적중률</th><th class="num">가장자리 오경보율</th><th class="num">균형 정답률 봉우리 / 가장자리</th></tr></thead><tbody>
+<tr><td>강한 범주형 (s = 3)</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.55 / 0.50</td></tr>
+<tr><td>약한 범주형 (s = 12)</td><td class="num">0.56</td><td class="num">0.56</td><td class="num">0.51 / 0.50</td></tr>
+<tr><td class="hl">거의 연속형 (s = 40)</td><td class="num hl">0.71</td><td class="num hl">0.71</td><td class="num hl">0.50 / 0.50</td></tr>
+</tbody></table></div>
+<div class="verified">✓ 검증</div>
+<p>쌍의 오경보율은 두 자극 각각의 같음 쌍 오경보율을 평균한 값이다. 균형 정답률로 보면 거의 연속형 청자는 봉우리에서도 가장자리에서도 0.50, 곧 우연 수준이다. §2.4의 모형은 라벨만 듣는 청자를 가정하므로, 이 모형 안에서는 식별이 흐릿한 청자일수록 판별도 못 한다고 예측된다. 강한 범주형 청자도 한 칸 쌍에서는 봉우리가 0.55에 그치고, 실습 A3처럼 두 칸 쌍으로 넓히면 0.72까지 오른다.
+   실제 자료에서도 같은 일이 생기므로, 판별 결과는 적중률만 적지 말고 오경보율을 함께 적는다. 더 엄밀하게는 신호탐지이론의 <strong>d′</strong>(<em>sensitivity index</em>)로 편향과 민감도를 따로 추정할 수 있는데, AX 과제의 d′는 청자가 어떤 전략으로 답한다고 보느냐에 따라 계산식이 달라지므로 이 강의에서는 균형 정답률까지만 쓴다(Macmillan &amp; Creelman, 2005).</p>
 <div class="warn">
   <div class="lb">모음이 덜 범주적이라는 말의 뜻</div>
-  <p>§2.3에서 모음은 덜 범주적이라고 했다. 이것은 모음 연속체에서 경계 밖의 판별 성적이 0.5로 떨어지지 않고 계속 높게 유지된다는 뜻이다. 같은 범주 안의 차이도 들린다는 것이며, 위 표의 거의 연속형이 그런 모습이다.</p>
+  <p>§2.3에서 모음은 덜 범주적이라고 했다. 이것은 모음 연속체에서 경계에서 먼 쌍의 관찰 판별이 식별 결과로 예측한 값보다 높게 나오고, 같음 쌍의 오경보율을 감안해도 여전히 높다는 뜻이다. 라벨이 같아도 소리의 차이를 듣는다는 것이다.
+     위 표의 거의 연속형은 이와 다른 경우다. 그 청자의 가장자리 0.71은 예측값이면서 오경보율과 똑같아서 실제로는 아무것도 구별하지 못한다. 모음에서 보이는 모습은 오히려 실습 A3의 S2, 곧 오경보율은 그대로인데 관찰 적중률이 예측보다 높은 청자에 가깝다.</p>
 </div>
 
 <h3 id="s2-5"><span class="n">2.5</span>학습되는가<span style="font-weight:400;color:var(--muted);font-size:0.78em"> · perceptual narrowing</span></h3>
@@ -354,7 +367,7 @@ h2.sec.bsec{border-top-color:var(--lab)}h2.sec.bsec .num{color:var(--lab)}
 <li>다만 완전히 굳는 것은 아니어서, 훈련으로 상당 부분 회복된다.</li>
 </ul>
 <div class="key"><div class="lb">한국어와 연결하면</div>
-<p>10주차의 삼중대립은 외국인 학습자에게 매우 어렵다. 단서가 VOT와 F0 둘로 나뉘어 있고, 대부분의 학습자는 F0를 자음의 단서로 써 본 경험이 없기 때문이다. 14주차 연구 트랙의 좋은 주제가 된다.</p></div>
+<p>10주차의 삼중대립은 외국인 학습자에게 매우 어렵다. 단서가 VOT와 F0 둘로 나뉘어 있고, 대부분의 학습자는 F0를 자음의 단서로 써 본 경험이 없기 때문이다. 서울 코퍼스의 대화 자료에서도 평음과 격음을 가르는 데는 VOT보다 F0가 더 잘 들어맞았다(튜토리얼 1편 꾸러미 기준, 균형 정확도 VOT 0.58·F0 0.83). 이 결과는 14주차 정리에서 다시 보고, 학습자의 지각 실험은 더 해 볼 만한 주제(선택)로 남겨 둔다.</p></div>
 </section>
 
 <section id="s3">
@@ -439,8 +452,8 @@ h2.sec.bsec{border-top-color:var(--lab)}h2.sec.bsec .num{color:var(--lab)}
   <p>소음이 섞이면 범주 경계가 흐려지고 식별 곡선이 완만해진다. §2.3의 용어로 말하면 s가 커지는 것이다. 이번 주에 쓰는 연속체에 소음을 섞어 다시 실험하면 같은 청자에게서 그 변화를 직접 볼 수 있으니, 시간이 남는 조에게 권할 만하다.</p>
 </div>
 <div class="warn">
-  <div class="lb">14주차 임상 트랙과의 연결</div>
-  <p>합성으로 장애 프로파일을 만든다면(14주차 §2), 명료도를 준거로 삼아 어떤 지표가 명료도를 가장 잘 예측하는지 물을 수 있다. 지표들을 나열하는 것보다 준거 하나를 세우고 그것과의 관계를 보는 편이 훨씬 좋은 연구 질문이다.</p>
+  <div class="lb">더 해 볼 만한 주제(선택) — 명료도를 준거로</div>
+  <p>합성으로 장애 프로파일을 만든다면 명료도를 준거로 삼아 어떤 지표가 명료도를 가장 잘 예측하는지 물을 수 있다. 지표들을 나열하는 것보다 준거 하나를 세우고 그것과의 관계를 보는 편이 훨씬 좋은 연구 질문이다.</p>
 </div>
 
 </section>
@@ -590,7 +603,7 @@ for subj, r in resp.groupby("subject"):          # 청자마다 따로 적합한
 <div class="verified">✓ 검증</div>
 <p>경계는 여섯 명 모두 참값에서 3 ms 안쪽으로 회수되었다. 기울기는 사정이 다르다. S1과 S2는 똑같은 조건으로 만들었는데 추정 기울기가 열 배 차이 난다. S2는 우연히 25 ms에서 '파'가 한 번도 없고 45 ms에서 모두 '파'여서, 자료만 보면 35 ms 한 단계에서 계단처럼 바뀌는 청자와 구별되지 않는다.
    자극 간격이 10 ms인 연속체로는 그보다 가파른 곡선의 기울기를 잴 수 없다는 뜻이다. 실제 청자의 기울기를 비교할 때는 이 한계를 염두에 두고, 필요하면 경계 근처의 단계를 더 촘촘하게 만든다.</p>
-<p>S6는 시행의 15 %에서 자극과 상관없이 아무렇게나 답하도록 만들었다. 곡선이 양 끝에서 0과 1에 닿지 않고 0.05~0.15에서 멈추며, 그 결과 기울기가 참값의 절반 이하로 추정되고 경계도 2 ms 넘게 밀렸다. 실제 실험에서 주의가 흐트러진 시행이 섞이면 이렇게 덜 범주적인 청자처럼 보일 수 있다.</p>
+<p>S6는 시행의 15 %에서 자극과 상관없이 아무렇게나 답하도록 만들었다. 그 흔적은 곡선의 아래쪽 끝에 보인다. 5~25 ms의 '파' 응답 비율이 0에 닿지 않고 0.05~0.15에 머문다. 위쪽 끝(65~85 ms)은 이 자료에서는 세 단계 모두 1.0이어서, 무작위 응답이 반반으로 나뉘었다면 기대할 0.93 안팎보다 높다. 아래쪽만 들린 곡선에 로지스틱을 맞추다 보니 기울기는 참값의 절반 이하로 추정되고, 경계도 낮은 쪽으로 2 ms 넘게(38 → 35.8 ms) 끌려 내려왔다. 실제 실험에서 주의가 흐트러진 시행이 섞이면 이렇게 덜 범주적인 청자처럼 보일 수 있다.</p>
 </div></details>
 </li>
 
@@ -606,6 +619,7 @@ for subj, r in resp.groupby("subject"):          # 청자마다 따로 적합한
 <li><input type="checkbox" id="pa32"><label for="pa32"><code>SUBJ</code>를 S2로 바꿔 다시 돌린다. 두 청자의 그림은 어디서 다른가</label></li>
 <li><input type="checkbox" id="pa33"><label for="pa33">두 청자의 범주성 지수(봉우리 − 가장자리)를 예측과 관찰에서 각각 구하고, 아래 해석표에 비추어 판정한다</label></li>
 <li><input type="checkbox" id="pa34"><label for="pa34">같은 쌍에 '다르다'라고 답한 비율(오경보율)을 확인한다. 왜 이렇게 높게 나왔는지 예측 공식의 가정에서 이유를 찾는다</label></li>
+<li><input type="checkbox" id="pa36"><label for="pa36">코드 끝의 균형 정답률로 S1·S2의 예측과 관찰을 다시 비교한다. S2의 높은 적중률이 '다르다' 쪽 편향 때문인지, 오경보율로 가린다</label></li>
 <li><input type="checkbox" id="pa35"><label for="pa35">함정: §2.4의 표는 한 칸 쌍으로 계산한 값이다. <code>predicted_discrimination()</code>으로 경계 35 ms, s = 3인 청자의 한 칸 쌍과 두 칸 쌍 봉우리를 각각 계산해 비교한다</label></li>
 </ul>
 <div class="codewrap"><div class="cap"><span class="tag">Python</span> 예측 판별과 관찰 판별 비교</div>
@@ -627,7 +641,7 @@ p = idr.assign(hit=idr.response.eq("파")).groupby("stimulus")["hit"].mean()
 ident = [p[s] for s in stim.stimulus]
 vot = stim.vot_ms.tolist()
 
-# obs: 두 칸 떨어진 쌍의 관찰 판별 정답률 (판별 실험 결과, 순서·역순을 합친다)
+# obs: 두 칸 떨어진 쌍의 관찰 적중률 ('다름' 쌍에 '다르다'라고 답한 비율, 순서·역순을 합친다)
 ij = axr.stimulus.str.split(",", expand=True)
 axr = axr.assign(a=ij[0], b=ij[1])
 diff = axr[axr.a != axr.b].copy()
@@ -643,22 +657,32 @@ mid  = [(vot[i] + vot[i+2]) / 2 for i in range(len(vot) - 2)]
 plt.plot(mid, pred, "o--", label="예측 판별 (식별에서 계산)")
 plt.plot(mid, obs,  "s-",  label="관찰 판별 (실제 실험)")
 plt.axhline(0.5, color="gray", lw=.8)
-plt.xlabel("쌍의 중간 VOT (ms)"); plt.ylabel("정답률"); plt.ylim(.4, 1.05)
+plt.xlabel("쌍의 중간 VOT (ms)"); plt.ylabel("'다르다' 응답 비율 (적중률)"); plt.ylim(.4, 1.05)
 plt.legend(); plt.tight_layout(); plt.show()
 
 idx = lambda a: max(a) - (a[0] + a[-1]) / 2      # 봉우리 - 가장자리
 print("예측", np.round(pred, 2)); print("관찰", np.round(obs, 2))
 print(f"범주성 지수  예측 {idx(pred):.3f} · 관찰 {idx(obs):.3f}")
-print(f"관찰 − 예측, 일곱 쌍 평균 {np.mean(np.array(obs) - np.array(pred)):+.3f}")</code></pre>
+print(f"관찰 − 예측, 일곱 쌍 평균 {np.mean(np.array(obs) - np.array(pred)):+.3f}")
+
+# 균형 정답률 = (적중률 + 1 − 오경보율) / 2 — '다르다' 쪽 반응 편향을 덜어 낸다
+fa_obs  = (same.response == "다르다").mean()
+fa_pred = np.mean([predicted_discrimination(p[s], p[s]) for s in same.a.unique()])
+pc_obs  = [(h + 1 - fa_obs) / 2 for h in obs]
+pc_pred = [(h + 1 - fa_pred) / 2 for h in pred]
+print(f"오경보율  예측 {fa_pred:.2f} · 관찰 {fa_obs:.2f}")
+print("균형 정답률  예측", np.round(pc_pred, 2)); print("균형 정답률  관찰", np.round(pc_obs, 2))</code></pre>
 <button class="copy">복사</button></div>
 <div class="key" style="border-left-color:var(--lab);margin-top:14px">
   <div class="lb" style="color:var(--lab)">무엇이 나오면 무엇인가</div>
+  <p>적중률만 보면 '다르다'를 자주 말하는 청자와 소리 차이를 실제로 듣는 청자가 똑같이 높게 나온다. 그래서 먼저 같음 쌍의 오경보율을 예측값(같은 식에 p<sub>i</sub> = p<sub>j</sub>를 넣은 값)과 비교하고, 그다음 적중률과 균형 정답률을 본다.</p>
   <div class="tw"><table><thead><tr><th>결과</th><th>해석</th></tr></thead><tbody>
-  <tr><td class="ok">예측과 관찰이 거의 겹친다</td><td class="ok">범주적 지각의 두 조건을 만족한다</td></tr>
-  <tr><td class="hl">관찰이 예측보다 전반적으로 높다</td><td class="hl">라벨 말고 음향적 차이도 듣고 있다 — 덜 범주적</td></tr>
-  <tr><td>관찰이 예측보다 낮다</td><td>과제가 어려웠거나 참가자가 피로했다. 시행 수를 확인할 것</td></tr>
+  <tr><td class="ok">적중률과 오경보율이 모두 예측과 거의 겹친다</td><td class="ok">범주적 지각의 두 조건을 만족한다</td></tr>
+  <tr><td class="hl">오경보율은 예측 수준인데 관찰 적중률이 예측보다 높다 (균형 정답률도 예측보다 높다)</td><td class="hl">라벨 말고 음향적 차이도 듣고 있다 — 덜 범주적</td></tr>
+  <tr><td>관찰 적중률이 예측보다 높은데 오경보율도 그만큼 높다 (균형 정답률은 예측과 비슷하다)</td><td>더 잘 듣는 것이 아니라 '다르다' 쪽으로 기운 반응 편향이다. 범주성 판단은 균형 정답률로 한다</td></tr>
+  <tr><td>관찰 적중률이 예측보다 낮다</td><td>오경보율도 낮다면 '같다' 쪽으로 기운 편향일 수 있으니 균형 정답률로 다시 본다. 균형 정답률까지 낮다면 과제가 어려웠거나 참가자가 피로했다. 시행 수를 확인할 것</td></tr>
   </tbody></table></div>
-  <p style="margin-top:10px">실제 청자에게서는 관찰이 예측보다 높게 나오는 결과가 가장 흔하다. 실패가 아니라 보고할 만한 발견이다. 순수한 범주적 지각은 이상화된 모형이고, 실제 청자는 대개 그 중간 어딘가에 있다.</p>
+  <p style="margin-top:10px">실제 청자에게서는 편향을 덜어 낸 뒤에도 관찰이 예측보다 높게 나오는 결과가 가장 흔하다. 실패가 아니라 보고할 만한 발견이다. 순수한 범주적 지각은 이상화된 모형이고, 실제 청자는 대개 그 중간 어딘가에 있다.</p>
 </div>
 <details class="more"><summary>정답과 만든 조건 — 계산한 뒤에 펼칠 것</summary><div class="more-body">
 <p><strong>만든 조건.</strong> S1은 판별할 때 두 소리에 각각 라벨을 붙이고, 라벨이 다르면 '다르다', 같으면 반반으로 찍도록 만들었다. §2.4의 예측 공식이 가정하는 청자 그대로다. S2는 시행의 40 %에서 라벨과 상관없이 소리의 차이 자체를 알아듣고 '다르다'라고 답하며, 나머지 60 %는 S1과 같이 행동한다.</p>
@@ -669,9 +693,18 @@ print(f"관찰 − 예측, 일곱 쌍 평균 {np.mean(np.array(obs) - np.array(p
 <tr><td>S2 관찰</td><td class="num hl">0.73</td><td class="num">0.90</td><td class="num">0.93</td><td class="num">0.82</td><td class="num hl">0.68</td><td class="num hl">0.72</td><td class="num hl">0.63</td><td class="num hl">0.250</td></tr>
 </tbody></table></div>
 <div class="verified">✓ 검증</div>
-<p>S1은 관찰이 예측과 거의 겹친다(일곱 쌍 평균 차이 −0.05, 지수 0.44 대 0.43). S2는 경계에서 먼 쌍에서도 정답률이 0.6~0.7로 높아서 관찰이 예측보다 평균 0.13 높고, 범주성 지수는 예측의 절반인 0.25로 떨어진다. 두 청자의 식별 곡선은 사실상 같았다(A2).
+<p>S1은 관찰이 예측과 거의 겹친다(일곱 쌍 평균 차이 −0.05, 지수 0.44 대 0.43). S2는 경계에서 먼 쌍에서도 적중률이 0.6~0.7로 높아서 관찰이 예측보다 평균 0.13 높고, 범주성 지수는 예측의 절반인 0.25로 떨어진다. 두 청자의 식별 곡선은 사실상 같았다(A2).
    식별만 재고 범주적 지각이라고 말하면 안 되는 이유를 이 두 청자가 보여 준다.</p>
-<p>오경보율은 S1 0.54, S2 0.56으로 절반을 넘는다. 예측 공식은 라벨이 같으면 반반으로 찍는다고 가정하므로, 같은 소리 쌍에서도 '다르다'가 절반쯤 나오고 경계 근처 자극에서는 라벨이 우연히 갈려 그보다 더 나온다. 실제 청자는 확신이 없으면 '같다' 쪽으로 기우는 경우가 많아 이 비율이 더 낮게 나올 가능성이 크다. 그러니 실제 자료를 보고할 때는 정답률과 함께 오경보율을 적는다.</p>
+<p>오경보율은 S1 0.54, S2 0.56으로 절반을 넘는다. 예측 공식은 라벨이 같으면 반반으로 찍는다고 가정하므로, 같은 소리 쌍에서도 '다르다'가 절반쯤 나오고 경계 근처 자극에서는 라벨이 우연히 갈려 그보다 더 나온다. 실제 청자는 확신이 없으면 '같다' 쪽으로 기우는 경우가 많아 이 비율이 더 낮게 나올 가능성이 크다. 그러니 실제 자료를 보고할 때는 적중률과 오경보율을 함께 적는다.</p>
+<p>S2의 높은 적중률이 반응 편향이 아니라는 것도 오경보율로 확인한다. S2의 오경보율 0.56은 S1(0.54)이나 S2 자신의 예측값(0.54)과 거의 같아서, S2가 '다르다'를 더 쉽게 말하는 청자는 아니다. 편향을 덜어 낸 균형 정답률로 다시 보면 아래와 같다.</p>
+<div class="tw"><table><thead><tr><th>균형 정답률</th><th class="num">①③</th><th class="num">②④</th><th class="num">③⑤</th><th class="num">④⑥</th><th class="num">⑤⑦</th><th class="num">⑥⑧</th><th class="num">⑦⑨</th><th class="num">오경보율</th></tr></thead><tbody>
+<tr><td>S1 예측</td><td class="num">0.48</td><td class="num">0.59</td><td class="num">0.69</td><td class="num">0.59</td><td class="num">0.48</td><td class="num">0.50</td><td class="num">0.47</td><td class="num">0.57</td></tr>
+<tr><td>S1 관찰</td><td class="num">0.47</td><td class="num">0.55</td><td class="num">0.69</td><td class="num">0.57</td><td class="num">0.49</td><td class="num">0.46</td><td class="num">0.47</td><td class="num">0.54</td></tr>
+<tr><td>S2 예측</td><td class="num">0.48</td><td class="num">0.62</td><td class="num">0.73</td><td class="num">0.59</td><td class="num">0.48</td><td class="num">0.48</td><td class="num">0.48</td><td class="num">0.54</td></tr>
+<tr><td>S2 관찰</td><td class="num hl">0.59</td><td class="num">0.67</td><td class="num">0.69</td><td class="num">0.63</td><td class="num hl">0.56</td><td class="num hl">0.58</td><td class="num hl">0.54</td><td class="num">0.56</td></tr>
+</tbody></table></div>
+<div class="verified">✓ 검증</div>
+<p>S1은 균형 정답률로도 예측과 겹치고 가장자리가 우연 수준(0.47)에 머문다. S2는 경계에서 먼 네 쌍에서 0.54~0.59로 예측(0.48)보다 높다. 적중률에서 보였던 차이(평균 +0.13)보다 작아지는 것은 균형 정답률이 같음 쌍의 성적을 함께 반영하기 때문이지만, 오경보율이 그대로인 채 남은 이 차이가 S2가 라벨과 상관없이 소리의 차이를 듣는다는 증거다. 이 모형 청자에서는 S2를 그렇게 만들었으므로 해석표의 둘째 줄에 해당한다.</p>
 <div class="tw"><table><thead><tr><th>경계 35 ms인 청자</th><th class="num">한 칸 쌍 봉우리 / 가장자리</th><th class="num">두 칸 쌍 봉우리 / 가장자리</th></tr></thead><tbody>
 <tr><td>s = 3 (강한 범주형)</td><td class="num">0.75 / 0.50</td><td class="num hl">0.97 / 0.51</td></tr>
 <tr><td>s = 12</td><td class="num">0.75 / 0.56</td><td class="num">0.79 / 0.61</td></tr>
@@ -811,7 +844,7 @@ def shorten_aspiration(wav, burst_t, voice_t, targets_ms, out_head="real_vot", k
 <li><input type="checkbox" id="pb23"><label for="pb23">결과를 번호(L01, L02 …)로 저장해 반 공유 폴더에 모은다</label></li>
 <li><input type="checkbox" id="pb24"><label for="pb24">A2의 코드로 청자별 경계와 기울기를 구하고, 반 전체 경계 분포를 그린다. 경계의 평균과 표준편차, 범위는 얼마인가</label></li>
 <li><input type="checkbox" id="pb25"><label for="pb25">청자 간 일치도를 본다. 자극마다 반 전체에서 가장 많이 나온 응답의 비율을 구하면, 일치가 가장 낮은 단계는 어디인가. 그곳이 반 전체의 경계 근처인가</label></li>
-<li><input type="checkbox" id="pb26"><label for="pb26">A3의 코드로 자기 자료의 예측 판별과 관찰 판별을 겹쳐 그리고 범주성 지수를 구한다. 해석표의 어느 줄에 해당하는가. 오경보율도 함께 적는다</label></li>
+<li><input type="checkbox" id="pb26"><label for="pb26">A3의 코드로 자기 자료의 예측 판별과 관찰 판별을 겹쳐 그리고 범주성 지수를 구한다. 오경보율과 균형 정답률도 함께 적고, 해석표의 어느 줄에 해당하는지 판정한다</label></li>
 <li><input type="checkbox" id="pb27"><label for="pb27">A4에서 합성 연속체로 구한 자기 경계와, 실제 음성 연속체로 구한 경계를 비교한다</label></li>
 </ul>
 <div class="warn"><div class="lb">실제 음성 연속체에서 생기는 일</div>
@@ -852,6 +885,7 @@ plt.tight_layout(); plt.show()</code></pre>
 <tr><td>기울기를 믿을 수 있었나</td><td>단계보다 가파르면 못 믿는다 (S2)</td><td style="color:var(--muted)">(직접 기입)</td></tr>
 <tr><td>범주성 지수 예측 / 관찰</td><td>S1 0.44 / 0.43 · S2 0.50 / 0.25</td><td style="color:var(--muted)">(직접 기입)</td></tr>
 <tr><td>오경보율</td><td>0.54 · 0.56 (모형의 가정 때문)</td><td style="color:var(--muted)">(직접 기입)</td></tr>
+<tr><td>균형 정답률 가장자리 예측 / 관찰</td><td>S1 0.47 / 0.47 · S2 0.48 / 0.56</td><td style="color:var(--muted)">(직접 기입)</td></tr>
 <tr><td>A에서는 없었는데 B에서 생긴 문제</td><td>—</td><td style="color:var(--muted)">(직접 기입)</td></tr>
 </tbody></table></div>
 </li>
@@ -901,7 +935,7 @@ plt.tight_layout(); plt.show()</code></pre>
 <section id="s6">
 <h2 class="sec"><span class="num">부록</span>공식과 자주 나오는 질문<span style="font-weight:400;color:var(--muted);font-size:0.62em;letter-spacing:0">　formulas &amp; FAQ</span></h2>
 <h3>용어 대조표 <span style="font-weight:400;color:var(--muted);font-size:14px">· Korean – English</span></h3>
-<div class="key" style="margin-bottom:16px"><div class="lb">이 표를 쓰는 법</div><p>말과학은 영어로 <em>speech sciences</em>라고 한다. 교과서와 논문, Praat의 메뉴가 모두 영어로 되어 있어서 한국어 용어만 알아서는 자료를 찾기 어렵다.</p><p style="margin-top:8px">본문에서 용어가 처음 나올 때 영어를 괄호로 함께 적었고, 이 표는 그것을 한곳에 모은 것이다. 자료를 검색할 때는 영어 용어로 찾는 편이 훨씬 낫다.</p></div><div class="tw"><table><thead><tr><th>한국어</th><th>English</th><th>메모</th></tr></thead><tbody><tr><td><strong>와우 · 달팽이관</strong></td><td><em>cochlea</em></td><td></td></tr><tr><td><strong>기저막</strong></td><td><em>basilar membrane</em></td><td>위치로 주파수를 부호화</td></tr><tr><td><strong>진행파 이론</strong></td><td><em>traveling wave theory</em></td><td>von Békésy</td></tr><tr><td><strong>장소 부호화</strong></td><td><em>place coding</em></td><td>어느 위치가 흔들렸는가</td></tr><tr><td><strong>임계대역</strong></td><td><em>critical band</em></td><td>청각 필터의 폭</td></tr><tr><td><strong>차폐</strong></td><td><em>masking</em></td><td>같은 임계대역 안에서 서로 가린다</td></tr><tr><td><strong>Bark · ERB · Mel</strong></td><td><em>Bark · ERB · Mel scale</em></td><td>청각 척도</td></tr><tr><td><strong>범주적 지각</strong></td><td><em>categorical perception</em></td><td></td></tr><tr><td><strong>식별</strong></td><td><em>identification</em></td><td>하나 듣고 무엇인지</td></tr><tr><td><strong>판별</strong></td><td><em>discrimination</em></td><td>둘 듣고 같은지 다른지</td></tr><tr><td><strong>AX 과제</strong></td><td><em>AX (same–different) task</em></td><td>두 자극, '같다 / 다르다'</td></tr><tr><td><strong>범주 경계</strong></td><td><em>category boundary</em></td><td>50 % 지점</td></tr><tr><td><strong>기울기</strong></td><td><em>slope</em></td><td>1/(4s). 자극 간격보다 가파르면 추정이 불안정하다</td></tr><tr><td><strong>예측 판별</strong></td><td><em>predicted discrimination</em></td><td>식별 결과로 계산한 판별 정답률</td></tr><tr><td><strong>범주성 지수</strong></td><td><em>peak-minus-edge difference</em></td><td>봉우리 − 가장자리 (이 강의의 지표)</td></tr><tr><td><strong>오경보</strong></td><td><em>false alarm</em></td><td>같은 쌍에 '다르다'</td></tr><tr><td><strong>연속체</strong></td><td><em>continuum</em></td><td>자극을 균등하게 나눈 것</td></tr><tr><td><strong>끝점 토큰</strong></td><td><em>endpoint token</em></td><td>연속체 양 끝의 실제 발화</td></tr><tr><td><strong>잘라 붙이기</strong></td><td><em>splicing · cross-splicing</em></td><td>실제 음성으로 연속체 만들기</td></tr><tr><td><strong>자극 간 간격</strong></td><td><em>inter-stimulus interval (ISI)</em></td><td>판별 결과를 좌우한다</td></tr><tr><td><strong>무작위 응답</strong></td><td><em>lapse</em></td><td>곡선이 0과 1에 닿지 않게 만든다 (A2 S6)</td></tr><tr><td><strong>지각 협착</strong></td><td><em>perceptual narrowing</em></td><td>모국어에 없는 대립에 둔감해진다</td></tr><tr><td><strong>불변성 문제</strong></td><td><em>lack of invariance</em></td><td>같은 음소가 매번 다르다</td></tr><tr><td><strong>상충 관계</strong></td><td><em>trading relation</em></td><td>한 단서가 약하면 다른 단서가 대신한다</td></tr><tr><td><strong>운동 이론</strong></td><td><em>motor theory</em></td><td>조음 몸짓을 지각한다, 말소리 전용 모듈</td></tr><tr><td><strong>청각 이론</strong></td><td><em>auditory theory</em></td><td>음향 신호를 일반 청각으로 처리한다</td></tr><tr><td><strong>직접 실재론</strong></td><td><em>direct realism</em></td><td>조음 몸짓을 직접 지각한다, 전용 모듈은 가정하지 않는다</td></tr><tr><td><strong>McGurk 효과</strong></td><td><em>McGurk effect</em></td><td>시각이 청각을 바꾼다</td></tr><tr><td><strong>말 명료도</strong></td><td><em>speech intelligibility</em></td><td>알아들은 비율</td></tr><tr><td><strong>이해도</strong></td><td><em>comprehensibility</em></td><td>맥락을 포함한 전달</td></tr><tr><td><strong>신호대잡음비</strong></td><td><em>signal-to-noise ratio (SNR)</em></td><td></td></tr><tr><td><strong>어음청취역치</strong></td><td><em>speech reception threshold (SRT)</em></td><td>50 % 정답이 되는 SNR</td></tr><tr><td><strong>정보 차폐</strong></td><td><em>informational masking</em></td><td>다른 말소리의 방해</td></tr><tr><td><strong>합성음</strong></td><td><em>synthetic speech</em></td><td>입력값(정답)을 아는 소리</td></tr><tr><td><strong>되분석</strong></td><td><em>reanalysis</em></td><td>만든 소리를 다시 재서 확인</td></tr><tr><td><strong>가상 청자</strong></td><td><em>simulated listener</em></td><td>참 경계를 정해 놓고 만든 응답</td></tr><tr><td><strong>청자 간 일치도</strong></td><td><em>inter-listener agreement</em></td><td>정답이 없을 때의 검증</td></tr></tbody></table></div>
+<div class="key" style="margin-bottom:16px"><div class="lb">이 표를 쓰는 법</div><p>말과학은 영어로 <em>speech sciences</em>라고 한다. 교과서와 논문, Praat의 메뉴가 모두 영어로 되어 있어서 한국어 용어만 알아서는 자료를 찾기 어렵다.</p><p style="margin-top:8px">본문에서 용어가 처음 나올 때 영어를 괄호로 함께 적었고, 이 표는 그것을 한곳에 모은 것이다. 자료를 검색할 때는 영어 용어로 찾는 편이 훨씬 낫다.</p></div><div class="tw"><table><thead><tr><th>한국어</th><th>English</th><th>메모</th></tr></thead><tbody><tr><td><strong>와우 · 달팽이관</strong></td><td><em>cochlea</em></td><td></td></tr><tr><td><strong>기저막</strong></td><td><em>basilar membrane</em></td><td>위치로 주파수를 부호화</td></tr><tr><td><strong>진행파 이론</strong></td><td><em>traveling wave theory</em></td><td>von Békésy</td></tr><tr><td><strong>장소 부호화</strong></td><td><em>place coding</em></td><td>어느 위치가 흔들렸는가</td></tr><tr><td><strong>임계대역</strong></td><td><em>critical band</em></td><td>청각 필터의 폭</td></tr><tr><td><strong>차폐</strong></td><td><em>masking</em></td><td>같은 임계대역 안에서 서로 가린다</td></tr><tr><td><strong>Bark · ERB · Mel</strong></td><td><em>Bark · ERB · Mel scale</em></td><td>청각 척도</td></tr><tr><td><strong>범주적 지각</strong></td><td><em>categorical perception</em></td><td></td></tr><tr><td><strong>식별</strong></td><td><em>identification</em></td><td>하나 듣고 무엇인지</td></tr><tr><td><strong>판별</strong></td><td><em>discrimination</em></td><td>둘 듣고 같은지 다른지</td></tr><tr><td><strong>AX 과제</strong></td><td><em>AX (same–different) task</em></td><td>두 자극, '같다 / 다르다'</td></tr><tr><td><strong>범주 경계</strong></td><td><em>category boundary</em></td><td>50 % 지점</td></tr><tr><td><strong>기울기</strong></td><td><em>slope</em></td><td>1/(4s). 자극 간격보다 가파르면 추정이 불안정하다</td></tr><tr><td><strong>예측 판별</strong></td><td><em>predicted discrimination</em></td><td>식별 결과로 계산한 '다름' 쌍 적중률</td></tr><tr><td><strong>범주성 지수</strong></td><td><em>peak-minus-edge difference</em></td><td>봉우리 − 가장자리 (이 강의의 지표)</td></tr><tr><td><strong>오경보</strong></td><td><em>false alarm</em></td><td>같은 쌍에 '다르다'</td></tr><tr><td><strong>적중률</strong></td><td><em>hit rate</em></td><td>다른 쌍에 '다르다'</td></tr><tr><td><strong>반응 편향</strong></td><td><em>response bias</em></td><td>자극과 상관없이 한쪽 답으로 기우는 경향</td></tr><tr><td><strong>균형 정답률</strong></td><td><em>proportion correct, p(c)</em></td><td>(적중률 + 1 − 오경보율)/2, 0.5가 우연 수준</td></tr><tr><td><strong>d′</strong></td><td><em>sensitivity index d′</em></td><td>신호탐지이론의 민감도. 편향과 따로 추정한다</td></tr><tr><td><strong>연속체</strong></td><td><em>continuum</em></td><td>자극을 균등하게 나눈 것</td></tr><tr><td><strong>끝점 토큰</strong></td><td><em>endpoint token</em></td><td>연속체 양 끝의 실제 발화</td></tr><tr><td><strong>잘라 붙이기</strong></td><td><em>splicing · cross-splicing</em></td><td>실제 음성으로 연속체 만들기</td></tr><tr><td><strong>자극 간 간격</strong></td><td><em>inter-stimulus interval (ISI)</em></td><td>판별 결과를 좌우한다</td></tr><tr><td><strong>무작위 응답</strong></td><td><em>lapse</em></td><td>곡선의 끝이 0이나 1에 닿지 않게 만든다 (A2 S6은 아래쪽 끝)</td></tr><tr><td><strong>지각 협착</strong></td><td><em>perceptual narrowing</em></td><td>모국어에 없는 대립에 둔감해진다</td></tr><tr><td><strong>불변성 문제</strong></td><td><em>lack of invariance</em></td><td>같은 음소가 매번 다르다</td></tr><tr><td><strong>상충 관계</strong></td><td><em>trading relation</em></td><td>한 단서가 약하면 다른 단서가 대신한다</td></tr><tr><td><strong>운동 이론</strong></td><td><em>motor theory</em></td><td>조음 몸짓을 지각한다, 말소리 전용 모듈</td></tr><tr><td><strong>청각 이론</strong></td><td><em>auditory theory</em></td><td>음향 신호를 일반 청각으로 처리한다</td></tr><tr><td><strong>직접 실재론</strong></td><td><em>direct realism</em></td><td>조음 몸짓을 직접 지각한다, 전용 모듈은 가정하지 않는다</td></tr><tr><td><strong>McGurk 효과</strong></td><td><em>McGurk effect</em></td><td>시각이 청각을 바꾼다</td></tr><tr><td><strong>말 명료도</strong></td><td><em>speech intelligibility</em></td><td>알아들은 비율</td></tr><tr><td><strong>이해도</strong></td><td><em>comprehensibility</em></td><td>맥락을 포함한 전달</td></tr><tr><td><strong>신호대잡음비</strong></td><td><em>signal-to-noise ratio (SNR)</em></td><td></td></tr><tr><td><strong>어음청취역치</strong></td><td><em>speech reception threshold (SRT)</em></td><td>50 % 정답이 되는 SNR</td></tr><tr><td><strong>정보 차폐</strong></td><td><em>informational masking</em></td><td>다른 말소리의 방해</td></tr><tr><td><strong>합성음</strong></td><td><em>synthetic speech</em></td><td>입력값(정답)을 아는 소리</td></tr><tr><td><strong>되분석</strong></td><td><em>reanalysis</em></td><td>만든 소리를 다시 재서 확인</td></tr><tr><td><strong>가상 청자</strong></td><td><em>simulated listener</em></td><td>참 경계를 정해 놓고 만든 응답</td></tr><tr><td><strong>청자 간 일치도</strong></td><td><em>inter-listener agreement</em></td><td>정답이 없을 때의 검증</td></tr></tbody></table></div>
 
 <h3>핵심 정리 <span style="font-weight:400;color:var(--muted);font-size:14px">· summary</span></h3>
 <div class="formula">
@@ -911,7 +945,8 @@ plt.tight_layout(); plt.show()</code></pre>
 <br><span class="lbl">임계대역</span>　저주파에서 좁고 고주파에서 넓다.　Bark 총 24
 <br><span class="lbl">범주적 지각</span>　① 식별 곡선이 급격　② 판별이 식별로 예측된다
 <br><span class="lbl">로지스틱</span>　p = 1/(1+exp(−(x−b)/s))　　b = 경계, 기울기 = 1/(4s)
-<br><span class="lbl">예측 판별</span>　P = [p_i(1−p_j)+p_j(1−p_i)] + 0.5[p_i·p_j+(1−p_i)(1−p_j)]
+<br><span class="lbl">예측 판별</span>　P = [p_i(1−p_j)+p_j(1−p_i)] + 0.5[p_i·p_j+(1−p_i)(1−p_j)]　→ '다름' 쌍 적중률
+<br>　　　　　　　p_i = p_j를 넣으면 같음 쌍 오경보율. 균형 정답률 = (적중률 + 1 − 오경보율)/2
 <br><span class="lbl">범주성 지수</span>　봉우리 − 가장자리. 봉우리는 쌍 간격과 경계 위치에 따라 바뀌므로 가장자리가 관건
 <br><span class="lbl">ISI</span>　　　짧으면 덜 범주적, 길면 더 범주적으로 보인다. 0.5초로 고정하고 적을 것
 <br><span class="lbl">연속체 점검</span>　VOT 간격과 공유 모음을 되분석으로 확인 (KlattGrid는 포먼트 6개 지정)
@@ -942,7 +977,7 @@ plt.tight_layout(); plt.show()</code></pre>
 <div class="qa"><div class="q">§2.4 표의 봉우리는 왜 모두 0.75인가요?</div>
 <p class="a">그 표가 이웃한 두 자극(한 칸 쌍)으로 계산했고, 경계 35 ms가 마침 ④번 자극과 겹쳤기 때문이다. 한 자극의 p가 0.5이면 짝이 무엇이든 예측값이 0.75가 된다. 0.75가 공식의 최댓값은 아니어서, 두 칸 쌍으로 계산하면 강한 범주형 청자의 봉우리는 0.97까지 오른다(A3). 봉우리 높이는 이런 조건에 따라 바뀌므로 범주성은 가장자리를 함께 보고 판단한다.</p></div>
 <div class="qa"><div class="q">관찰 판별이 예측보다 계속 높게 나왔는데 실험을 잘못한 건가요?</div>
-<p class="a">아닐 가능성이 크다. 실제 청자에게서 가장 흔한 결과다. 순수한 범주적 지각은 이상화된 모형이고, 실제 청자는 라벨과 음향 정보를 둘 다 쓴다. ISI를 짧게 잡았다면 더 그렇다. 발견으로 보고하면 된다.</p></div>
+<p class="a">먼저 같음 쌍의 오경보율을 본다. 오경보율도 예측보다 그만큼 높다면 소리를 더 잘 들은 것이 아니라 '다르다'를 쉽게 말한 것이므로, 균형 정답률로 다시 비교한다(§2.4, A3). 편향을 덜어 낸 뒤에도 높다면 실험을 잘못한 것이 아닐 가능성이 크다. 실제 청자에게서 가장 흔한 결과다. 순수한 범주적 지각은 이상화된 모형이고, 실제 청자는 라벨과 음향 정보를 둘 다 쓴다. ISI를 짧게 잡았다면 더 그렇다. 발견으로 보고하면 된다.</p></div>
 <div class="qa"><div class="q">반 친구들의 경계가 서로 10 ms 넘게 다릅니다. 실험이 잘못된 건가요?</div>
 <p class="a">꼭 그렇지는 않다. 개인차는 정상이고 방언, 연령, 경험에 따라 달라진다. 다만 자극마다 3번씩만 들은 자료라면 같은 사람도 다시 하면 몇 ms씩 달라질 수 있다(A4). 개인차라고 해석하기 전에 반복 횟수를 늘려 같은 사람의 경계가 얼마나 안정적인지 먼저 확인하는 편이 안전하다.</p></div>
 <div class="qa"><div class="q">실제 /파/로 만든 연속체에서 짧은 단계가 /빠/로 들립니다.</div>
@@ -969,11 +1004,13 @@ plt.tight_layout(); plt.show()</code></pre>
 <tr><td>Hz 간격이 같으면 지각 간격도 같다</td><td>청각 척도(Bark·Mel)는 비선형이다</td></tr>
 <tr><td>예측 판별의 봉우리는 최대 0.75다</td><td>쌍 간격과 경계 위치에 따라 1.0 가까이 오른다 (A3)</td></tr>
 <tr><td>추정한 기울기는 그대로 비교해도 된다</td><td>자극 간격보다 가파른 곡선은 기울기를 잴 수 없다 (A2 S2)</td></tr>
+<tr><td>판별 적중률이 높으면 소리 차이를 듣는 것이다</td><td>오경보율도 함께 높으면 '다르다' 쪽 반응 편향이다. 균형 정답률로 본다 (§2.4, A3)</td></tr>
 <tr><td>식별 곡선이 같으면 지각도 같다</td><td>판별에서 갈릴 수 있다 (A3 S1 · S2)</td></tr>
 <tr><td>합성음과 가상 청자에서 맞았으니 실제 실험에서도 맞는다</td><td>코드가 맞다는 뜻일 뿐이다. 실제 청자에게서 다시 확인해야 한다 (B3)</td></tr>
 </tbody></table></div>
 <h3>다음 주 예고</h3>
-<p><strong>14주차 · 트랙별 프로젝트 워크숍.</strong> 13주 동안 배운 도구를 하나의 답할 만한 질문에 적용한다. 강의라기보다 작업실에 가까운 시간이며, 임상 트랙과 연구 트랙 가운데 하나를 고른다.</p>
+<p><strong>14주차 · 한 학기 다시 묶기 — 합성음, 실험실 녹음, 코퍼스.</strong> 새 내용을 더하기보다 1~13주차에 배운 측정을 절차 중심으로 다시 정리하는 시간이다. 이번 학기에는 대부분의 측정을 같은 순서로 다뤘다. 입력값을 아는 합성음으로 측정 방법을 먼저 확인하고, 실험실에서 녹음한 소리에 적용한 다음, 서울 코퍼스의 대화 자료에서 같은 측정이 어떻게 달라지는지 보았다. 이번 주에 가상 청자로 분석 코드를 검증하고 나서 실제 청자에게 넘어간 것도 같은 순서다.
+   다음 주에는 VOT와 F0, 모음 포먼트, 마찰음의 COG, 목소리 지표, 말속도와 쉼을 이 세 단계에 나란히 놓고, 서울 코퍼스 튜토리얼에서 얻은 결과와 함께 묶는다. 어느 주차에도 배정하지 않았던 튜토리얼 5편(발음 레이블과 음운 현상)도 이때 본다. 이 정리는 15주차 기말 실기 대비로 그대로 이어진다.</p>
 <footer><p><strong>참고문헌</strong></p>
 <p>Liberman, A. M., Harris, K. S., Hoffman, H. S., &amp; Griffith, B. C. (1957).
    The discrimination of speech sounds within and across phoneme boundaries.
@@ -983,7 +1020,8 @@ plt.tight_layout(); plt.show()</code></pre>
    <em>Infant Behavior and Development, 7</em>(1).<br>
    Hillenbrand, J., Getty, L. A., Clark, M. J., &amp; Wheeler, K. (1995). Acoustic characteristics of American English vowels. <em>JASA, 97</em>(5), 3099–3111. 자료: GitHub santiagobarreda/hillenbrand_et_al_1995 (MIT)<br>
    Moore, B. C. J. <em>An Introduction to the Psychology of Hearing</em>.<br>
-   Johnson, K. <em>Acoustic and Auditory Phonetics</em> — 3–4장, 10장</p>
+   Johnson, K. <em>Acoustic and Auditory Phonetics</em> — 3–4장, 10장<br>
+   Macmillan, N. A., &amp; Creelman, C. D. (2005). <em>Detection Theory: A User's Guide</em> (2nd ed.). Lawrence Erlbaum. — 적중률·오경보·d′, 같음–다름 과제</p>
 <p style="margin-top:16px">말과학 13주차 · VOT 연속체와 실습 A 자료는 모음 부분을 공유하고 기식 길이만 바꿔 합성한 뒤, 첫 성문 펄스와 포먼트를 되분석해 확인했다. 가상 청자의 응답은 참 경계를 정해 놓고 만든 것이다. ✓ 표시가 붙은 수치는 모두 이렇게 실제로 재거나 계산한 값이다.
    실습 B의 공개 자료는 각 자료의 이용 조건을 따르고, 반 청자의 응답은 번호로만 기록해 수업 안에서 쓴다.</p></footer>
 </section>

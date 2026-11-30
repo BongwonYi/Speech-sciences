@@ -173,7 +173,7 @@ h2.sec.bsec{border-top-color:var(--lab)}h2.sec.bsec .num{color:var(--lab)}
   <h1>음원 계측과 청지각 평가</h1>
   <div style="margin:-4px 0 12px;font-size:15px;font-style:italic;letter-spacing:.01em;color:var(--accent);font-weight:500">Voice Source Measurement and Auditory-Perceptual Evaluation</div>
   <p class="sub">지난주에 귀로 구별해 본 발성 유형의 차이를 이번 주에는 숫자로 바꿔 본다. 그리고 같은 목소리를 귀로 평정해, 그 숫자와 얼마나 맞아떨어지는지 확인한다.
-     이번 주에 만드는 배치 스크립트는 14주차 프로젝트까지 계속 쓰게 된다.</p>
+     이번 주에 만드는 배치 스크립트는 14주차에 한 학기의 측정을 다시 묶을 때까지 계속 쓰게 된다.</p>
   <div class="meta">
     <span class="chip"><b>이론</b> 60분</span>
     <span class="chip lab"><b>실습</b> 120분 (A 합성음 → B 실제 녹음)</span>
@@ -222,7 +222,8 @@ h2.sec.bsec{border-top-color:var(--lab)}h2.sec.bsec .num{color:var(--lab)}
     <a class="lv2" href="#s7-1">B1 귀로 먼저 평정하기</a>
     <a class="lv2" href="#s7-2">B2 같은 파일 측정하기</a>
     <a class="lv2" href="#s7-3">B3 임상가 평정과 맞춰 보기</a>
-    <a class="lv2" href="#s7-4">B4 A와 B 비교</a>
+    <a class="lv2" href="#s7-sc">B4 서울 코퍼스 — 대화 속 목소리</a>
+    <a class="lv2" href="#s7-4">B5 A와 B 비교</a>
     <a class="lv2" href="#s7-5">바이브 코딩 #7 · 과제</a>
     <a class="lv1" href="#s8">부록 · 공식과 Q&amp;A</a>
     <div class="tools">
@@ -477,7 +478,7 @@ h2.sec.bsec{border-top-color:var(--lab)}h2.sec.bsec .num{color:var(--lab)}
 <tr><td>CSID</td><td>켑스트럼·스펙트럼 지표 기반</td></tr>
 <tr><td>ABI</td><td>기식성에 특화</td></tr>
 </tbody></table></div>
-<p>단일 지표보다 청지각 중증도를 잘 설명한다. 14주차 임상 트랙 프로젝트에서 다뤄 볼 만하다.</p>
+<p>단일 지표보다 청지각 중증도를 잘 설명한다. 더 해 볼 만한 주제(선택)로 남겨 둔다. 이번 주 배치 코드가 뽑는 CPPS, HNR, shimmer가 AVQI의 재료이므로, 계산식을 찾아 읽어 보는 데서 시작할 수 있다.</p>
 </div></details>
 
 <h3 id="s3-4"><span class="n">3.4</span>어떤 지표를 언제 쓰는가<span style="font-weight:400;color:var(--muted);font-size:0.78em"> · choosing a measure</span></h3>
@@ -654,7 +655,7 @@ h2.sec.bsec{border-top-color:var(--lab)}h2.sec.bsec .num{color:var(--lab)}
    아무것도 넣지 않은 소리에서도 jitter 0.18 %, shimmer 1.4 %가 나온다. 정답을 알고 만든 소리여도 측정값이 설계값과 같지는 않으며, 크기의 순서와 대략의 비율이 유지될 뿐이다.</p>
 <p style="margin-top:8px">둘째, jitter만 넣은 파일에서 shimmer가 5.2 %, 12.2 %로 올라갔다. 흔히 인용되는 MDVP 임계값 3.81 %를 넘는 값이지만 진폭은 전혀 흔들지 않았다. HNR도 19.7 dB, 10.3 dB로 떨어져, 잡음을 넣은 <code>v06</code>, <code>v07</code>과 거의 같아졌다. 지표 하나의 이름만 보고 원인을 짐작하면 틀리기 쉽다는 뜻이다.</p>
 <p style="margin-top:8px">셋째, 일곱 파일 모두 jitter는 local &gt; ppq5 &gt; rap 순서였다. local이 가장 큰 것은 §2.2의 설명대로이지만, ppq5가 rap보다 작아지지는 않았다.</p>
-<p style="margin-top:8px"><strong>mystery</strong>는 F0가 205 Hz이므로 여성 설정(100–500 Hz)이 맞다. 그렇게 재면 jitter 0.353 %, shimmer 7.80 %, HNR 16.3 dB가 나온다. jitter는 깨끗한 소리와 비슷한 수준이고 shimmer와 잡음이 올라가 있다.
+<p style="margin-top:8px"><strong>mystery</strong>는 F0가 205 Hz이므로 여성 설정(100–500 Hz)이 맞다. 그렇게 재면 jitter 0.353 %, shimmer 7.80 %, HNR 16.0 dB(15.96)가 나온다. jitter는 깨끗한 소리와 비슷한 수준이고 shimmer와 잡음이 올라가 있다.
    실제로 넣은 값은 jitter 0.3 %, shimmer 8 %, HNR 17 dB다.</p>
 </div></details>
 </li>
@@ -697,7 +698,7 @@ h2.sec.bsec{border-top-color:var(--lab)}h2.sec.bsec .num{color:var(--lab)}
 </li>
 
 <li id="s6-3"><span class="st"><span class="trk a">A3</span>배치 추출 스크립트 <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 15분</span></span>
-<p>이 수업에서 가장 오래 쓸 코드로, 14주차 프로젝트까지 계속 쓴다. 압축을 <code>W07_A</code> 폴더에 풀고 그 폴더에 그대로 돌린다.</p>
+<p>이 수업에서 가장 오래 쓸 코드로, 실습 B의 서울 코퍼스 단계와 14주차 정리까지 계속 쓴다. 압축을 <code>W07_A</code> 폴더에 풀고 그 폴더에 그대로 돌린다.</p>
 <div class="codewrap">
   <div class="cap"><span class="tag">Python</span> 음원 지표 배치 추출</div>
   <pre><code>import os, glob
@@ -796,7 +797,8 @@ batch("W07_A", "W07_A/speakers.csv")</code></pre>
 </tbody></table></div>
 <div class="verified">✓ 검증</div>
 <p>CPPS 열을 눈여겨보자. jitter 3 %나 shimmer 15 %를 넣어도 CPPS는 21.5~25.7 dB로 깨끗한 소리와 크게 다르지 않았지만, 잡음을 넣으면 16.0 dB, 13.0 dB로 뚜렷하게 떨어졌다. 이 합성음에서 CPPS는 잡음에 민감하고 주기의 흔들림에는 둔했다.
-   또 합성음은 실제 목소리와 성질이 달라서, 여기서 나온 CPPS를 §3.3의 임계값에 대어 판정하면 안 된다. <code>mystery</code>를 75–500 Hz로 잰 값과 A1의 100–500 Hz 값이 조금 다른 것도 설정의 차이다.</p>
+   또 합성음은 실제 목소리와 성질이 달라서, 여기서 나온 CPPS를 §3.3의 임계값에 대어 판정하면 안 된다. <code>mystery</code>를 75–500 Hz로 잰 jitter·shimmer(0.354 %, 7.782 %)가 A1의 100–500 Hz 값(0.353 %, 7.80 %)과 조금 다른 것은 설정의 차이다.
+   HNR은 사정이 조금 복잡하다. 이 코드의 HNR(15.98 dB)과 A1의 Voice report 값(15.96 dB)이 거의 같은 것은 우연에 가깝다. 계산 방법(<code>To Harmonicity (cc)</code>와 Voice report)과 floor가 함께 달라졌기 때문이고, 이 코드에 floor 100 Hz를 주면 16.34 dB가 나온다. HNR을 비교할 때는 어떤 방법으로, 어떤 floor로 쟀는지를 함께 적어야 하는 이유다.</p>
 </div></details>
 <div class="warn" style="margin:12px 0 0">
   <div class="lb">AI가 이 코드를 고쳐 줄 때 자주 생기는 일</div>
@@ -844,7 +846,7 @@ batch("W07_A", "W07_A/speakers.csv")</code></pre>
 <p class="sechint">45분 + 미션 15분 · A에서 익힌 절차를 실제 음성에 그대로 옮긴다</p>
 <p>실제 녹음에는 넣은 값이 없다. 같은 사람의 /아/도 발성마다 조금씩 다르고, 주기가 무너진 구간이 섞이기도 한다. 그래서 B에서는 '정답과 맞는가' 대신 세 가지를 묻는다.
    내 평정이 짝의 평정과 얼마나 일치하는가, 우리 반의 평정이 숙련 임상가들의 평정과 얼마나 비슷한가, 그리고 음향 지표가 임상가의 귀와 어디서 맞고 어디서 갈라지는가.
-   이번 주에 가장 잘 맞는 자료는 임상가의 CAPE-V·GRBAS 평정이 음성 파일과 함께 공개된 PVQD다.</p>
+   이번 주에 가장 잘 맞는 자료는 임상가의 CAPE-V·GRBAS 평정이 음성 파일과 함께 공개된 PVQD다. 여기에 서울 코퍼스의 대화 음성으로, 지속모음에서 익힌 CPPS·HNR이 연결발화에서는 어떻게 달라지는지도 본다(B4).</p>
 
 <h3 id="s7-0"><span class="n">B</span>자료와 수업 전 준비<span style="font-weight:400;color:var(--muted);font-size:0.78em"> · materials &amp; preparation</span></h3>
 <p>지금은 수업 시간에 바로 녹음하기 어려우므로, 공개된 음성 자료와 교수자가 미리 준비한 녹음을 쓴다. 아래 가운데 수업 여건에 맞게 고른다.</p>
@@ -852,6 +854,7 @@ batch("W07_A", "W07_A/speakers.csv")</code></pre>
 <tr><td><strong>PVQD</strong><br><small>Perceptual Voice Qualities Database</small></td><td>지속모음 /a/·/i/와 CAPE-V 문장을 녹음한 파일 296개. 44.1 kHz 16비트, 머리 착용 마이크(입에서 6 cm). 숙련 임상가 3명 이상이 CAPE-V와 GRBAS로 평정했고 재평정도 들어 있다</td><td>임상가 평정이 있어 B3의 비교 기준이 생긴다. 다만 임상가 평정도 사람의 판단이므로 참값은 아니다</td><td>Mendeley Data 공개 자료(doi:10.17632/9dz247gnyb). 라이선스는 내려받는 페이지에서 확인한다</td></tr>
 <tr><td><strong>VOICED</strong><br><small>PhysioNet</small></td><td>208명(병리 150, 정상 58)의 지속 /a/ 5초. VHI·RSI 설문 점수가 함께 있다</td><td>화자 수가 많다. 그러나 8 kHz로 표본화되어 4 kHz 위의 정보가 없고(A2에서 HNR이 2 dB 달라졌다), 청지각 평정은 없다</td><td>PhysioNet 공개 자료. 이용 조건은 페이지에서 확인한다</td></tr>
 <tr><td><strong>Saarbrücken Voice Database</strong><br><small>선택</small></td><td>2000명 이상의 음성과 EGG를 따로 담은 파일, WAV로 내보낼 수 있다</td><td>규모가 크다. 이용하려면 접근 절차가 있다</td><td>사용자 계정 필요(관리자에게 요청)</td></tr>
+<tr><td><strong>서울 코퍼스</strong><br><small>Seoul Corpus · OpenSLR SLR113</small></td><td>서울말 화자 40명(10·20·30·40대 각 10명, 남녀 각 5명)의 인터뷰 자발화. 음원은 22,050 Hz 모노 16비트(설명서의 44 kHz와 다르다)이고, Praat TextGrid 7계층에 레이블이 발음대로 적혀 있다. 수업에서는 튜토리얼 6편 꾸러미(대화 속 /ㅏ/ 797개와 발화 덩어리 320개)만 쓴다</td><td>정상 화자의 실제 대화에서 CPPS·HNR을 잴 수 있고, 모음과 연결발화를 같은 화자 안에서 비교할 수 있다. 인터뷰 녹음이라 녹음 조건이 화자마다 같았는지 알 수 없고, 청지각 평정이 없다</td><td>CC BY-NC 2.0(비영리, 출처 표시). Yun 외(2015). 수업 안에서만 쓴다</td></tr>
 <tr><td><strong>교수자 녹음</strong></td><td>교수자나 조교가 아래 규약대로 녹음한 /아/ (보통 발성과 기식·거친·짜내는 발성 흉내)</td><td>이번 주 내용에 딱 맞게 만들 수 있다. 실제 병리 음성은 아니다</td><td>녹음자의 동의를 받고 수업 안에서만 쓴다</td></tr>
 </tbody></table></div>
 <div class="warn"><div class="lb">실제 장애 음성을 다룰 때</div>
@@ -863,18 +866,23 @@ batch("W07_A", "W07_A/speakers.csv")</code></pre>
 <tr><td>임상가 평정 파일</td><td class="fill">(예: clinician.csv — file, OS_clin 열. 만든 날짜와 만든 사람)</td></tr>
 <tr><td>8 kHz 비교 파일 (선택)</td><td class="fill">(예: VOICED 파일 2개를 WAV로 바꾼 것)</td></tr>
 <tr><td>교수자 녹음</td><td class="fill">(예: W07_R_F1_a-modal_1.wav … W07_R_F1_a-breathy_3.wav)</td></tr>
+<tr><td>B4 서울 코퍼스</td><td><code>t6_목소리_꾸러미.zip</code> (튜토리얼 6편 노트북 <code>06_대화_속의_목소리.ipynb</code>와 함께. 6주차 B5와 같은 꾸러미)</td></tr>
 </tbody></table></div></div>
 <details class="more"><summary>교수자용 준비 절차 — 수업 1주 전</summary><div class="more-body">
 <p><strong>PVQD.</strong> Mendeley Data에서 doi:10.17632/9dz247gnyb로 찾아 내려받고, 라이선스와 인용 방법을 그 페이지에서 확인한다. 지속모음 /a/ 파일 가운데 임상가 평정의 전반 중증도가 정상부터 고도까지 고르게 걸치도록 8개를 고른다.
    고른 파일은 <code>R01.wav</code>~<code>R08.wav</code>처럼 번호만 남긴 이름으로 바꾸고, 원래 이름과의 대응표는 교수자만 갖는다. 성별은 <code>speakers.csv</code>(filename, gender)에 적어 둔다.
    자료에 딸린 평정 파일에서 같은 8개 파일의 임상가 평정을 찾아, 파일별 평균을 <code>clinician.csv</code>(<code>file</code>, <code>OS_clin</code>)로 만든다. 평정 파일의 열 구성과 척도는 자료에 딸린 설명을 확인한다.</p>
 <p><strong>VOICED (선택).</strong> PhysioNet에서 내려받는다. WFDB 또는 텍스트 형식이므로, 표본값을 읽어 표본화율 8000 Hz의 WAV로 저장해 둔다. 형식은 자료에 딸린 설명을 확인한다.</p>
+<p><strong>서울 코퍼스.</strong> 6주차에 나눠 준 튜토리얼 6편 노트북과 꾸러미 <code>t6_목소리_꾸러미.zip</code>(약 25 MB)을 그대로 쓴다. 꾸러미에 측정 코드(<code>sc_lib.py</code>)와 미리 잰 측정값(<code>vowels_measured.csv</code> 등)이 들어 있어서 학생은 음원 전체를 받지 않는다.</p>
+<details class="more"><summary>전체 자료가 필요할 때</summary><div class="more-body">
+<p>OpenSLR SLR113에서 레이블(label.tgz, 57 MB)과 음원(sound.tgz, 2.5 GB, FLAC)을 내려받는다. 꾸러미를 다른 표본으로 다시 만들려면 튜토리얼 폴더의 <code>build_t6_pack.py</code>를 쓴다(<code>--per</code>, <code>--seed</code>. 기본값이면 지금 꾸러미와 같은 토큰이 나온다). 이용 조건은 CC BY-NC 2.0이고 출처는 Yun 외(2015)다.</p>
+</div></details>
 <p><strong>교수자 녹음 규약.</strong> 조용한 방에서 입과 마이크 사이를 15~20 cm로 고정하고(머리 착용 마이크라면 PVQD처럼 6 cm), 44.1 kHz, 16비트, 모노 WAV로 녹음한다. 편안한 높이의 /아/를 3초 이상 3번씩, 보통 발성과 기식 발성, 거친 발성, 짜내는 발성 흉내로 녹음한다. 발성 사이에는 2초쯤 쉰다.
    클리핑이 없는지 녹음 직후 확인하고, 파일 이름은 <code>W07_R_화자_항목_반복.wav</code>(예: <code>W07_R_F1_a-breathy_2.wav</code>)로 통일한다. 녹음한 사람에게 수업 자료로 쓰는 데 동의를 받는다.</p>
 </div></details>
 
 <ol class="steps">
-<li id="s7-1"><span class="st"><span class="trk b">B1</span>귀로 먼저 평정하기 <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 15분</span></span>
+<li id="s7-1"><span class="st"><span class="trk b">B1</span>귀로 먼저 평정하기 <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 12분</span></span>
 <p>A4와 같은 순서로, 숫자를 보기 전에 귀로 먼저 평정한다. 이번에는 정답 대신 임상가의 평정이 기다리고 있다.</p>
 <ul class="chk" data-key="w7b1">
 <li><input type="checkbox" id="w7b11"><label for="w7b11">파일 순서를 무작위로 섞는다. 이름은 이미 번호로 바뀌어 있다</label></li>
@@ -889,7 +897,7 @@ batch("W07_A", "W07_A/speakers.csv")</code></pre>
 </div>
 </li>
 
-<li id="s7-2"><span class="st"><span class="trk b">B2</span>같은 파일을 측정하기 <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 10분</span></span>
+<li id="s7-2"><span class="st"><span class="trk b">B2</span>같은 파일을 측정하기 <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 8분</span></span>
 <p>A3의 배치 코드를 고치지 않고 B 폴더에 그대로 돌린다. 코드는 같아도 결과를 읽는 방식은 달라져야 한다.</p>
 <ul class="chk" data-key="w7b2">
 <li><input type="checkbox" id="w7b21"><label for="w7b21"><code>batch("B", "B/speakers.csv")</code>처럼 폴더 이름만 바꿔 <code>voice_measures.csv</code>를 만든다</label></li>
@@ -915,7 +923,7 @@ batch("W07_A", "W07_A/speakers.csv")</code></pre>
 </div></details>
 </li>
 
-<li id="s7-3"><span class="st"><span class="trk b">B3</span>짝, 그리고 임상가 평정과 맞춰 보기 <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 15분</span></span>
+<li id="s7-3"><span class="st"><span class="trk b">B3</span>짝, 그리고 임상가 평정과 맞춰 보기 <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 13분</span></span>
 <p>B1의 평정과 B2의 음향 지표를 합친다. 먼저 우리끼리의 일치도를 보고, 다음으로 임상가의 평정과 비교한다. 두 코드 모두 실습 A의 파일과 가상 평정표로 돌려 확인해 두었다.</p>
 <div class="codewrap"><div class="cap"><span class="tag">Python</span> ① 평정 일치도와 음향-청지각 상관</div>
 <pre><code>import pandas as pd
@@ -982,7 +990,42 @@ print(m.sort_values("gap", ascending=False)[["file", "OS_clin", "cpps_dB", "gap"
 </div>
 </li>
 
-<li id="s7-4"><span class="st"><span class="trk b">B4</span>A와 B를 나란히 놓고 정리하기 <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 5분</span></span>
+<li id="s7-sc"><span class="st"><span class="trk b">B4</span>서울 코퍼스 — 대화 속 목소리의 CPPS와 HNR <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 7분 + 과제</span></span>
+<p>B1~B3은 모두 지속모음이었다. 그러나 §3.3에서 본 것처럼 CPP는 연속발화에도 쓰고, ASHA 권고도 지속모음과 연속발화를 함께 재라고 한다. 이 단계는 튜토리얼 6편 노트북 <code>06_대화_속의_목소리.ipynb</code>와 꾸러미 <code>t6_목소리_꾸러미.zip</code>으로, 정상 화자들의 실제 대화에서 같은 지표를 잰다.
+   6주차 B5에서 §5 남녀와 연령대, §6 발화 끝의 목소리를 돌렸다면, 이번에는 §3 켑스트럼과 CPP(<em>What CPP measures</em>), §4 재기와 측정 설정(<em>Measuring and settings</em>), §7 목소리 세기와 CPPS(<em>Loudness</em>), §8 모음 대 연결발화(<em>Vowels vs connected speech</em>)를 돌린다.</p>
+<div class="codewrap">
+  <div class="cap"><span class="tag">Praat</span> CPPS 설정 — A3 배치 코드와 튜토리얼 6편</div>
+  <pre><code>둘 다   To PowerCepstrogram   60, 0.002, 5000, 50
+A3     Get CPPS   yes, 0.02, 0.0005, 60, 330, 0.05, Parabolic, 0.001, 0.05, Straight, Robust
+6편    Get CPPS   no,  0.02, 0.0005, 60, 330, 0.05, Parabolic, 0.001, 0,    Straight, Robust
+       (첫 칸 = 평활화 전에 기울기 빼기, 0.001–0.05 / 0.001–0 = 기울기 선을 맞추는 큐프렌시 범위, 0은 끝까지)</code></pre>
+  <button class="copy">복사</button>
+</div>
+<ul class="chk" data-key="w7b4">
+  <li><input type="checkbox" id="w7b41"><label for="w7b41">3-1 셀에서 모음 하나의 켑스트럼을 그리고, 봉우리의 큐프렌시(ms)를 F0로 바꿔(1000 ÷ ms) 화자의 목소리 높이와 맞는지 본다. 이 셀의 값은 프레임 하나만 쓴 평활하지 않은 CPP다</label></li>
+  <li><input type="checkbox" id="w7b42"><label for="w7b42">4-1 셀이 출력하는 <code>S.CPPS_SETTINGS</code>를 위의 두 줄과 맞대어 본다. 이어서 꾸러미의 <code>sc_lib.py</code>에서 <code>measure_voice()</code>를 열어 HNR을 어떤 명령과 floor로 재는지 찾고, A3 코드(<code>To Harmonicity (cc)</code>, 0.01, floor, 0.1, 1.0)와 같은지 적는다</label></li>
+  <li><input type="checkbox" id="w7b43"><label for="w7b43">4-2 셀에서 설정 하나를 바꿔 본다. 평균은 얼마나 달라지고, 토큰 사이의 순서(두 값의 상관)는 어떤가</label></li>
+  <li><input type="checkbox" id="w7b44"><label for="w7b44">7-1 셀로 같은 화자 안에서 목소리 세기와 CPPS의 관계를 본다. 치료 전후 비교에서 이것이 왜 문제가 되는지 한 줄로 적는다</label></li>
+  <li><input type="checkbox" id="w7b45"><label for="w7b45">8-1 셀로 발화 덩어리 CPPS와 모음 CPPS를 비교하고, 유성 프레임 비율과의 상관을 본다. 8-2 셀로 유성 비율이 낮은 덩어리와 높은 덩어리를 들어 본다</label></li>
+</ul>
+<details class="more"><summary>A의 합성음으로 두 CPPS 설정을 미리 비교한 결과</summary><div class="more-body">
+<div class="verified">✓ 검증</div>
+<p>실습 A의 10개 파일(<code>v01</code>, <code>v03</code>, <code>v06</code>, <code>v07</code>, <code>v10_mix</code>, <code>mystery</code>, <code>blind_1</code>~<code>blind_4</code>)을 앞뒤 0.3초 자르고 두 설정으로 모두 쟀다. 6편 설정이 0.05~0.76 dB 높게 나왔고, 열 파일의 순서는 두 설정에서 똑같았다.</p>
+<div class="tw"><table><thead><tr><th>파일</th><th class="num">A3 설정</th><th class="num">6편 설정</th></tr></thead><tbody>
+<tr><td>v01_clean</td><td class="num">25.66 dB</td><td class="num">26.16 dB</td></tr>
+<tr><td>v07_hnr10</td><td class="num">13.04 dB</td><td class="num">13.69 dB</td></tr>
+<tr><td>mystery</td><td class="num">12.38 dB</td><td class="num">13.09 dB</td></tr>
+<tr><td>blind_4</td><td class="num">6.62 dB</td><td class="num">6.67 dB</td></tr>
+</tbody></table></div>
+<p>값이 달라도 순서가 그대로라면 한 자료 안에서 비교하는 데는 문제가 없다. 그러나 다른 설정으로 구한 규준값(§3.3의 임계값 같은)에 내 값을 대는 순간 이 차이가 그대로 판정에 들어간다.</p>
+</div></details>
+<div class="key" style="border-left-color:var(--lab)"><div class="lb" style="color:var(--lab)">꾸러미로 미리 돌려 본 결과 — 튜토리얼 6편 꾸러미 기준</div>
+<p>발화 중간의 /ㅏ/를 화자 중앙값으로 보면 CPPS는 남성 15.3 dB, 여성 17.0 dB, HNR은 남성 16.5 dB, 여성 20.2 dB였다. 같은 화자 안에서 목소리 세기와 CPPS의 상관은 0.57이었고, 발화 덩어리 전체로 잰 CPPS는 모음보다 약 4.7 dB 낮았으며 유성 프레임 비율과의 상관이 0.63이었다. CPPS 설정을 바꾸면 평균은 움직여도 토큰의 순서는 거의 같았다.
+   이 값은 이번 개정에서 다시 돌리지 못했으므로 ✓를 붙이지 않는다. 수업에서 같은 셀을 돌리면 같은 값이 나와야 하고, 4-1처럼 일부만 재는 셀은 조금 다를 수 있다.</p>
+<p>정상 화자의 모음인데도 §3.3의 지속모음 임계값 근처에 있는 것을 이상하게 여길 필요는 없다. 대화 속 모음은 짧고, 세기와 발화 위치가 제각각이며, 인터뷰 녹음이라 녹음 조건도 화자마다 같다고 할 수 없다. 음원도 22,050 Hz라 44.1 kHz인 PVQD와 한 표에 섞지 않는다(A2의 8 kHz 판에서 HNR이 2 dB 달라졌다). 연결발화의 CPPS가 낮게 나온 것도 목소리가 나빠서가 아니라 무성음과 짧은 쉼이 섞였기 때문일 가능성이 크다. 그래서 연결발화 CPPS를 쓸 때는 문장을 표준화하고 유성 비율을 함께 보고한다.</p></div>
+</li>
+
+<li id="s7-4"><span class="st"><span class="trk b">B5</span>A와 B를 나란히 놓고 정리하기 <span style="font-weight:400;color:var(--muted);font-size:13.5px">· 5분</span></span>
 <p>아래 표의 빈칸을 채워 과제와 함께 낸다. 이번 주 실습에서 가장 중요한 결과물이다.</p>
 <div class="tw"><table><thead><tr><th>항목</th><th>A 합성음</th><th>B 실제 녹음</th></tr></thead><tbody>
 <tr><td>측정값을 무엇과 비교했나</td><td>넣은 jitter·shimmer·HNR</td><td style="color:var(--muted)">짝의 평정 / 임상가 평정</td></tr>
@@ -991,6 +1034,8 @@ print(m.sort_values("gap", ascending=False)[["file", "OS_clin", "cpps_dB", "gap"
 <tr><td>설정에 따라 값이 뒤집힌 파일</td><td><code>v09_sub</code> (110 ↔ 220 Hz)</td><td style="color:var(--muted)">(직접 기입)</td></tr>
 <tr><td>섭동 지표를 믿기 어려운 파일</td><td><code>v09_sub</code>, <code>blind_4</code></td><td style="color:var(--muted)">(직접 기입)</td></tr>
 <tr><td>숫자와 귀가 갈라진 사례</td><td><code>blind_1</code>과 <code>blind_2</code> (HNR 같음, 들리는 성질은 다름)</td><td style="color:var(--muted)">(직접 기입)</td></tr>
+<tr><td>CPPS 설정을 바꿨을 때 (B4)</td><td>A3 설정 → 6편 설정에서 0.0~0.8 dB 높아지고 순서는 같다</td><td style="color:var(--muted)">(직접 기입: 4-2 셀의 평균 변화와 상관)</td></tr>
+<tr><td>지속모음 대 연결발화의 CPPS (B4)</td><td>합성음에는 연결발화가 없다</td><td style="color:var(--muted)">(직접 기입: 8-1 셀의 차이와 유성 비율 상관)</td></tr>
 <tr><td>A에서는 없었는데 B에서 생긴 문제</td><td>—</td><td style="color:var(--muted)">(직접 기입)</td></tr>
 </tbody></table></div>
 </li>
@@ -1027,8 +1072,8 @@ print(m.sort_values("gap", ascending=False)[["file", "OS_clin", "cpps_dB", "gap"
 <thead><tr><th class="num">단계</th><th>내용</th></tr></thead>
 <tbody>
 <tr><td class="num">A</td><td>A1 측정표(설계값과 잰 값, 회수율), A2 구간·설정 비교표, A4의 평정과 지표를 나란히 놓은 표</td></tr>
-<tr><td class="num">B</td><td>B1 평정표(<code>ratings.csv</code>), B2 측정 CSV와 파일별 신호 유형, B3 카파·순위상관 결과와 엇갈린 사례</td></tr>
-<tr><td class="num">C</td><td>B4 비교표와 A4·B3의 사례를 근거로 한 짧은 글(1쪽): "음향 지표만으로 음성장애를 진단할 수 있는가". Patel et al. (2018)을 인용한다. 시간이 있으면 MDVP 대조 결과를 덧붙인다</td></tr>
+<tr><td class="num">B</td><td>B1 평정표(<code>ratings.csv</code>), B2 측정 CSV와 파일별 신호 유형, B3 카파·순위상관 결과와 엇갈린 사례, B4 서울 코퍼스 튜토리얼 6편 §4·§7·§8의 결과와 HNR 설정을 비교한 메모</td></tr>
+<tr><td class="num">C</td><td>B5 비교표와 A4·B3의 사례를 근거로 한 짧은 글(1쪽): "음향 지표만으로 음성장애를 진단할 수 있는가". Patel et al. (2018)을 인용한다. 시간이 있으면 MDVP 대조 결과를 덧붙인다</td></tr>
 </tbody></table></div>
 <ul class="chk" data-key="w7s5">
   <li><input type="checkbox" id="h51"><label for="h51">모든 수치 옆에 floor / ceiling / 잘라 낸 구간을 적었다</label></li>
@@ -1046,7 +1091,7 @@ print(m.sort_values("gap", ascending=False)[["file", "OS_clin", "cpps_dB", "gap"
 <section id="s8">
 <h2 class="sec"><span class="num">부록</span>공식과 자주 나오는 질문<span style="font-weight:400;color:var(--muted);font-size:0.62em;letter-spacing:0">　formulas &amp; FAQ</span></h2>
 <h3>용어 대조표 <span style="font-weight:400;color:var(--muted);font-size:14px">· Korean – English</span></h3>
-<div class="key" style="margin-bottom:16px"><div class="lb">이 표를 쓰는 법</div><p>말과학은 영어로 <em>speech sciences</em>라고 한다. 교과서와 논문, Praat의 메뉴가 모두 영어로 되어 있어서 한국어 용어만 알아서는 자료를 찾기 어렵다.</p><p style="margin-top:8px">본문에서 용어가 처음 나올 때 영어를 괄호로 함께 적었고, 이 표는 그것을 한곳에 모은 것이다. 자료를 검색할 때는 영어 용어로 찾는 편이 훨씬 낫다.</p></div><div class="tw"><table><thead><tr><th>한국어</th><th>English</th><th>메모</th></tr></thead><tbody><tr><td><strong>기본주파수</strong></td><td><em>fundamental frequency (F0)</em></td><td>물리량</td></tr><tr><td><strong>음도</strong></td><td><em>pitch</em></td><td>지각량</td></tr><tr><td><strong>결여 기본주파수</strong></td><td><em>missing fundamental</em></td><td>F0 성분 없이도 음도를 지각한다</td></tr><tr><td><strong>자기상관</strong></td><td><em>autocorrelation</em></td><td>F0 추출 알고리즘</td></tr><tr><td><strong>교차상관</strong></td><td><em>cross-correlation (cc)</em></td><td>섭동 지표용</td></tr><tr><td><strong>옥타브 오류</strong></td><td><em>octave error</em></td><td>정확히 2배 또는 절반으로 튄다</td></tr><tr><td><strong>섭동 지표</strong></td><td><em>perturbation measures</em></td><td>jitter · shimmer</td></tr><tr><td><strong>주기 섭동</strong></td><td><em>jitter</em></td><td>주기 길이의 흔들림</td></tr><tr><td><strong>진폭 섭동</strong></td><td><em>shimmer</em></td><td>진폭의 흔들림</td></tr><tr><td><strong>조화음 대 잡음비</strong></td><td><em>harmonics-to-noise ratio (HNR)</em></td><td>잡음과 주기 흔들림 모두에 반응한다</td></tr><tr><td><strong>기식 잡음</strong></td><td><em>aspiration noise</em></td><td>성문 틈으로 새는 난류 소음</td></tr><tr><td><strong>켑스트럼</strong></td><td><em>cepstrum</em></td><td>스펙트럼의 스펙트럼</td></tr><tr><td><strong>켑스트럼 정점 돌출</strong></td><td><em>cepstral peak prominence (CPP · CPPS)</em></td><td>주기성의 강도</td></tr><tr><td><strong>신호 유형</strong></td><td><em>signal typing</em></td><td>Type 1 주기적 / 2 준주기적 / 3 무질서</td></tr><tr><td><strong>하위배음</strong></td><td><em>subharmonic</em></td><td>F0의 절반 등에 생기는 성분, Type 2의 표지</td></tr><tr><td><strong>분석 구간</strong></td><td><em>analysis window · steady-state segment</em></td><td>앞뒤 0.3~0.5초를 뺀 안정 구간</td></tr><tr><td><strong>청지각 평가</strong></td><td><em>auditory-perceptual evaluation</em></td><td></td></tr><tr><td><strong>GRBAS</strong></td><td><em>grade · roughness · breathiness · asthenia · strain</em></td><td></td></tr><tr><td><strong>CAPE-V</strong></td><td><em>Consensus Auditory-Perceptual Evaluation of Voice</em></td><td>100 mm VAS</td></tr><tr><td><strong>시각아날로그척도</strong></td><td><em>visual analog scale (VAS)</em></td><td>연속 척도</td></tr><tr><td><strong>평정자 간 신뢰도</strong>(평정자 간 일치도)</td><td><em>inter-rater reliability · inter-rater agreement</em></td><td>정답이 없을 때의 검증 기준</td></tr><tr><td><strong>평정자 내 신뢰도</strong></td><td><em>intra-rater reliability</em></td><td>재평정으로 확인</td></tr><tr><td><strong>가중 카파</strong></td><td><em>weighted kappa</em></td><td>서열 척도의 일치도</td></tr><tr><td><strong>급내상관계수</strong></td><td><em>intraclass correlation (ICC)</em></td><td>연속 척도의 일치도</td></tr><tr><td><strong>순위상관</strong></td><td><em>Spearman rank correlation (ρ)</em></td><td>척도가 다른 두 평정을 비교할 때</td></tr><tr><td><strong>기준 음성</strong></td><td><em>anchor stimuli</em></td><td>평정 기준을 맞추는 표본</td></tr><tr><td><strong>합성음</strong></td><td><em>synthetic speech · synthetic voice</em></td><td>넣은 값을 아는 소리</td></tr><tr><td><strong>설계값</strong></td><td><em>design value · ground truth</em></td><td>합성할 때 넣은 값</td></tr><tr><td><strong>되분석</strong></td><td><em>reanalysis · resynthesis check</em></td><td>합성 후 다시 재어 설계값이 회수되는지 확인</td></tr></tbody></table></div>
+<div class="key" style="margin-bottom:16px"><div class="lb">이 표를 쓰는 법</div><p>말과학은 영어로 <em>speech sciences</em>라고 한다. 교과서와 논문, Praat의 메뉴가 모두 영어로 되어 있어서 한국어 용어만 알아서는 자료를 찾기 어렵다.</p><p style="margin-top:8px">본문에서 용어가 처음 나올 때 영어를 괄호로 함께 적었고, 이 표는 그것을 한곳에 모은 것이다. 자료를 검색할 때는 영어 용어로 찾는 편이 훨씬 낫다.</p></div><div class="tw"><table><thead><tr><th>한국어</th><th>English</th><th>메모</th></tr></thead><tbody><tr><td><strong>기본주파수</strong></td><td><em>fundamental frequency (F0)</em></td><td>물리량</td></tr><tr><td><strong>음도</strong></td><td><em>pitch</em></td><td>지각량</td></tr><tr><td><strong>결여 기본주파수</strong></td><td><em>missing fundamental</em></td><td>F0 성분 없이도 음도를 지각한다</td></tr><tr><td><strong>자기상관</strong></td><td><em>autocorrelation</em></td><td>F0 추출 알고리즘</td></tr><tr><td><strong>교차상관</strong></td><td><em>cross-correlation (cc)</em></td><td>섭동 지표용</td></tr><tr><td><strong>옥타브 오류</strong></td><td><em>octave error</em></td><td>정확히 2배 또는 절반으로 튄다</td></tr><tr><td><strong>섭동 지표</strong></td><td><em>perturbation measures</em></td><td>jitter · shimmer</td></tr><tr><td><strong>주기 섭동</strong></td><td><em>jitter</em></td><td>주기 길이의 흔들림</td></tr><tr><td><strong>진폭 섭동</strong></td><td><em>shimmer</em></td><td>진폭의 흔들림</td></tr><tr><td><strong>조화음 대 잡음비</strong></td><td><em>harmonics-to-noise ratio (HNR)</em></td><td>잡음과 주기 흔들림 모두에 반응한다</td></tr><tr><td><strong>기식 잡음</strong></td><td><em>aspiration noise</em></td><td>성문 틈으로 새는 난류 소음</td></tr><tr><td><strong>켑스트럼</strong></td><td><em>cepstrum</em></td><td>스펙트럼의 스펙트럼</td></tr><tr><td><strong>켑스트럼 정점 돌출</strong></td><td><em>cepstral peak prominence (CPP · CPPS)</em></td><td>주기성의 강도</td></tr><tr><td><strong>신호 유형</strong></td><td><em>signal typing</em></td><td>Type 1 주기적 / 2 준주기적 / 3 무질서</td></tr><tr><td><strong>하위배음</strong></td><td><em>subharmonic</em></td><td>F0의 절반 등에 생기는 성분, Type 2의 표지</td></tr><tr><td><strong>분석 구간</strong></td><td><em>analysis window · steady-state segment</em></td><td>앞뒤 0.3~0.5초를 뺀 안정 구간</td></tr><tr><td><strong>청지각 평가</strong></td><td><em>auditory-perceptual evaluation</em></td><td></td></tr><tr><td><strong>GRBAS</strong></td><td><em>grade · roughness · breathiness · asthenia · strain</em></td><td></td></tr><tr><td><strong>CAPE-V</strong></td><td><em>Consensus Auditory-Perceptual Evaluation of Voice</em></td><td>100 mm VAS</td></tr><tr><td><strong>시각아날로그척도</strong></td><td><em>visual analog scale (VAS)</em></td><td>연속 척도</td></tr><tr><td><strong>평정자 간 신뢰도</strong>(평정자 간 일치도)</td><td><em>inter-rater reliability · inter-rater agreement</em></td><td>정답이 없을 때의 검증 기준</td></tr><tr><td><strong>평정자 내 신뢰도</strong></td><td><em>intra-rater reliability</em></td><td>재평정으로 확인</td></tr><tr><td><strong>가중 카파</strong></td><td><em>weighted kappa</em></td><td>서열 척도의 일치도</td></tr><tr><td><strong>급내상관계수</strong></td><td><em>intraclass correlation (ICC)</em></td><td>연속 척도의 일치도</td></tr><tr><td><strong>순위상관</strong></td><td><em>Spearman rank correlation (ρ)</em></td><td>척도가 다른 두 평정을 비교할 때</td></tr><tr><td><strong>기준 음성</strong></td><td><em>anchor stimuli</em></td><td>평정 기준을 맞추는 표본</td></tr><tr><td><strong>합성음</strong></td><td><em>synthetic speech · synthetic voice</em></td><td>넣은 값을 아는 소리</td></tr><tr><td><strong>설계값</strong></td><td><em>design value · ground truth</em></td><td>합성할 때 넣은 값</td></tr><tr><td><strong>되분석</strong></td><td><em>reanalysis · resynthesis check</em></td><td>합성 후 다시 재어 설계값이 회수되는지 확인</td></tr><tr><td><strong>큐프렌시</strong></td><td><em>quefrency</em></td><td>켑스트럼의 가로축(시간 단위). 1/F0 자리에 봉우리</td></tr><tr><td><strong>연결발화</strong>(연속발화)</td><td><em>connected speech</em></td><td>무성음과 쉼이 섞여 CPPS가 낮아진다</td></tr><tr><td><strong>발화 덩어리</strong></td><td><em>inter-pausal unit (IPU)</em></td><td>쉼과 쉼 사이의 말 구간</td></tr><tr><td><strong>유성 비율</strong></td><td><em>voiced fraction</em></td><td>구간 가운데 유성 프레임의 비율</td></tr><tr><td><strong>말뭉치 · 코퍼스</strong></td><td><em>speech corpus</em></td><td>서울 코퍼스(Seoul Corpus)</td></tr></tbody></table></div>
 
 
 <h3>핵심 정리 <span style="font-weight:400;color:var(--muted);font-size:14px">· summary</span></h3>
@@ -1107,6 +1152,8 @@ print(m.sort_values("gap", ascending=False)[["file", "OS_clin", "cpps_dB", "gap"
 <div class="qa"><div class="q">지속모음과 연속발화 중 무엇이 나은가요?</div>
 <p class="a">지속모음은 통제하기 쉽고 지표가 안정적이지만 실제로 말할 때와는 다르다. 연속발화는 생태학적 타당도가 높지만 변이가 크다. ASHA 권고는 둘 다 하라는 것이다.</p></div>
 
+<div class="qa"><div class="q">서울 코퍼스에서 잰 CPPS를 §3.3의 임계값에 대어 정상·비정상을 가려도 되나요?</div>
+<p class="a">그렇게 하지 않는다. 임계값은 정해진 과제(지속모음, 표준 문단)와 정해진 설정으로 구한 값이다. 대화 속 모음과 발화 덩어리는 과제부터 다르고, B4에서 본 것처럼 CPPS 설정을 조금만 바꿔도 값이 0.8 dB까지 움직인다. 코퍼스 값은 같은 설정으로 잰 화자끼리, 또는 같은 화자 안의 조건끼리 비교하는 데 쓴다.</p></div>
 <div class="qa"><div class="q">MDVP와 Praat 중 어느 값이 맞나요?</div>
 <p class="a">둘 다 각자의 정의 안에서는 맞다. 틀린 것은 둘을 섞어 쓰는 일이다. 실습 B2의 접힌 상자에서 직접 확인할 수 있다.</p></div>
 
@@ -1164,12 +1211,13 @@ print(m.sort_values("gap", ascending=False)[["file", "OS_clin", "cpps_dB", "gap"
      <em>AJSLP, 18</em>(2), 124–132.<br>
      Cesari, U., et al. (2018). A new database of healthy and pathological voices. <em>Computers &amp; Electrical Engineering, 68</em>, 310–321. 자료: VOICED (PhysioNet)<br>
      Perceptual Voice Qualities Database (PVQD). Mendeley Data. doi:10.17632/9dz247gnyb (Monmouth University · The Voice Foundation)<br>
+     Yun, W. 외 (2015). The Korean Corpus of Spontaneous Speech. <em>Phonetics and Speech Sciences (말소리와 음성과학), 7</em>(2). 자료: OpenSLR SLR113 (서울 코퍼스), CC BY-NC 2.0<br>
      고도흥, 『음성언어의 측정, 분석 및 평가』<br>
      Boersma, P., &amp; Weenink, D. <em>Praat</em> 매뉴얼 — "Voice", "PowerCepstrogram"</p>
   <p style="margin-top:10px"><strong>바깥 자료</strong></p>
   <p><a href="https://ncvs.org/tutorials/">NCVS Tutorials</a> — National Center for Voice and Speech</p>
   <p style="margin-top:16px">말과학 7주차 · 본문 데모와 실습 A의 합성음은 jitter, shimmer, 잡음을 정해진 만큼 넣어 만든 뒤 Praat으로 되분석했다. ✓ 표시가 붙은 수치는 모두 이렇게 실제로 재거나 계산한 값이다.
-     평정 연습용 음원은 중증도를 단계별로 넣어 직접 합성한 것이다. 실습 B의 공개 자료는 각 자료의 이용 조건을 따른다.</p>
+     평정 연습용 음원은 중증도를 단계별로 넣어 직접 합성한 것이다. 실습 B의 공개 자료(PVQD, VOICED, 서울 코퍼스 등)는 각 자료의 이용 조건을 따른다. 서울 코퍼스 수치는 튜토리얼 6편 꾸러미 기준이라 ✓를 붙이지 않았다.</p>
 </footer>
 </section>
 

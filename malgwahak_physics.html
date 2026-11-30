@@ -397,6 +397,8 @@ border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin-top:12px;
 <tr><td>HNR</td><td class="num">18.34726</td><td class="num"><strong class="ok">18.3 dB</strong></td><td>dB는 소수점 한 자리면 충분하다</td></tr>
 </tbody></table></div>
 
+<p>이 표의 ‘이렇게 적는다’는 엄밀히 말하면 유효숫자의 개수가 아니라, 측정치마다 어느 자리까지 적을지(분해능)를 정한 관례다. F1·F2는 1 Hz 자리, F0와 HNR은 소수점 아래 한 자리, 지속시간은 1 ms 자리, 지터는 0.01 % 자리까지 적는다. 그래서 유효숫자의 개수는 값의 크기에 따라 달라진다. 같은 규칙으로 F1 512 Hz는 세 자리, F2 1 846 Hz는 네 자리이고, F0 95.3 Hz는 세 자리, 187.3 Hz는 네 자리다.</p>
+
 <div class="warn"><div class="lb">이 표는 절대 기준이 아니다</div>
 <p>학문 분야와 학술지마다 관례가 조금씩 다르다.
    위 값은 <strong>이 강의에서 쓰는 관례</strong>이고, 8주차 실기시험의 허용 오차도 여기에 맞춰 놓았다.
@@ -421,7 +423,8 @@ border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin-top:12px;
     <div class="readout" id="ro8"></div>
     <p class="hint">슬라이더를 오른쪽 끝까지 밀어 보라. 숫자는 계속 늘어나지만
        <b>회색으로 바뀌는 자리부터는 측정이 뒷받침하지 못하는 자리</b>다.
-       왼쪽 끝으로 밀면 반대로 <b>있는 정보를 버리게</b> 된다.</p>
+       왼쪽 끝으로 밀면 반대로 <b>있는 정보를 버리게</b> 된다.
+       권장 자릿수는 단위별로 정한 자리(F1은 1 Hz, F0는 0.1 Hz, 지속시간은 1 ms, 지터는 0.01 %)에서 거꾸로 센 것이어서, 같은 F1이라도 1 234 Hz면 유효숫자 네 자리가 된다.</p>
   </div>
 </div>
 
@@ -450,7 +453,7 @@ border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin-top:12px;
 <p style="margin-top:9px">F1이 3000 Hz로 나왔다면 Praat과 대조할 필요도 없다.
    <strong>이미 틀렸다.</strong> 단위를 섞었거나, 창 설정이 잘못됐거나, 엉뚱한 구간을 쟀거나 셋 중 하나다.</p></div>
 
-<div class="lead">1주차 측정과 조작적 정의 · 8주차 실기시험 허용 오차 · 14주차 결과 보고</div>
+<div class="lead">1주차 측정과 조작적 정의 · 8주차 모의 실기 허용 오차 · 15주차 기말 실기 대비</div>
 
 <div class="extres"><div class="lb">이 절의 바깥 자료 — Physics Classroom</div><table>
 <tr><td class="k">읽을거리</td><td><a href="https://www.physicsclassroom.com/Chemistry-Tutorial/Measurement-and-Units/Scientific-Notation">Scientific Notation</a> · <a href="https://www.physicsclassroom.com/Chemistry-Tutorial/Measurement-and-Units/Significant-Digits">Significant Digits</a> · <a href="https://www.physicsclassroom.com/Chemistry-Tutorial/Measurement-and-Units/Significant-Digits-Revisited">Significant Digits Revisited</a><br>
@@ -2151,15 +2154,21 @@ try{(function(){
   var cv=$('c8'), c=cv.getContext('2d');
   var rd=$('r8d'), ro=$('ro8');
   var CASES={
-    f1 :{raw:'512.3847261', unit:'Hz', ok:3, what:'포먼트 F1',
+    /* 관례는 단위별 '어느 자리까지'(dp = 소수점 아래 자릿수)로 정한다.
+       유효숫자 개수 ok는 값의 크기에 따라 달라지므로 dp에서 계산한다 */
+    f1 :{raw:'512.3847261', unit:'Hz', dp:0, what:'포먼트 F1',
          why:'LPC 창 길이와 차수를 바꾸기만 해도 수십 Hz가 움직인다'},
-    f0 :{raw:'187.2649183', unit:'Hz', ok:4, what:'기본주파수 F0',
+    f0 :{raw:'187.2649183', unit:'Hz', dp:1, what:'기본주파수 F0',
          why:'한 발화 안에서도 몇 Hz씩 흔들린다'},
-    dur:{raw:'72.1384', unit:'ms', ok:2, what:'지속시간 · VOT',
+    dur:{raw:'72.1384', unit:'ms', dp:0, what:'지속시간 · VOT',
          why:'스펙트로그램에서 경계를 손으로 찍는 오차가 몇 ms다'},
-    jit:{raw:'0.4237', unit:'%', ok:2, what:'지터 jitter (local)',
+    jit:{raw:'0.4237', unit:'%', dp:2, what:'지터 jitter (local)',
          why:'표본이 조금만 달라져도 이 자리부터 값이 바뀐다'}
   };
+  function rule(C0){ return C0.dp===0 ? '1 '+C0.unit+' 자리까지'
+                         : (C0.dp===1?'0.1':'0.'+'0'.repeat(C0.dp-1)+'1')+' '+C0.unit+' 자리까지' }
+  Object.keys(CASES).forEach(function(k){ var C0=CASES[k], v=Math.abs(parseFloat(C0.raw));
+    C0.ok=Math.max(1, Math.floor(Math.log10(v))+1+C0.dp) });   /* 그 자리까지의 유효숫자 개수 */
   var cur='f1';
   function sigIndexes(s){          /* 각 문자의 유효숫자 순번 (아니면 -1) */
     var out=[], k=0, seen=false;
@@ -2184,7 +2193,7 @@ try{(function(){
     else if(d===C0.ok){ verdict='<b>적절</b> — 이 강의에서 쓰는 관례와 같다'; }
     else{ verdict='<span class="warnv">과잉</span> — 측정이 뒷받침하지 못하는 자리를 지어내고 있다'; }
     ro.innerHTML='<b>'+C0.what+'</b> → 보고할 값 <b>'+reported(d)+' '+C0.unit+'</b>'+
-      '　·　권장 <b>'+C0.ok+'자리</b>　·　'+verdict+
+      '　·　권장 <b>'+rule(C0)+'</b>(이 값에서는 유효숫자 '+C0.ok+'자리)　·　'+verdict+
       '<br><span style="color:var(--muted)">'+C0.why+'</span>';
     draw();
   }
@@ -2230,7 +2239,7 @@ try{(function(){
     c.fillText(reported(d)+' '+C0.unit,X0+18,by+54);
     txt(c,(d<C0.ok?'정보를 버렸다':d===C0.ok?'적절하다':'없는 정밀도를 주장하고 있다'),
         X0+bw-18,by+50,(d===C0.ok)?P.acc:P.warn,14,'right',true);
-    txt(c,'권장 '+C0.ok+'자리',X0+bw-18,by+26,P.muted,11.5,'right');
+    txt(c,'권장 '+rule(C0)+' = 유효숫자 '+C0.ok+'자리',X0+bw-18,by+26,P.muted,11.5,'right');
   }
   function sw(k){ cur=k;
     ['f1','f0','dur','jit'].forEach(function(n){
